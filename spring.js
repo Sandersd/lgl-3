@@ -21,10 +21,11 @@ export class Jelly {
     this.axis=[0,1]
     this.center=false
   }
-  grab(x,y,t,axis,center=false){
+  grab(x,y,t,axis,center=false,compact=false){
     this.axis=axis;this.center=center
-    for(const a of this.tip)a.reset()
-    this.active={x,y,speed:new Stroke(x,y,t),drag:0,target:[0,0]}
+    const start=compact?this.body.map(s=>s.x):[0,0]
+    this.tip.forEach((spring,i)=>spring.reset(start[i]))
+    this.active={x,y,speed:new Stroke(x,y,t),drag:0,compact,start,target:start.slice()}
     this.press.v+=1.7
   }
   move(x,y,t){
@@ -34,6 +35,17 @@ export class Jelly {
     const dx=x-h.x,dy=y-h.y,n=hypot(dx,dy)
     h.drag=max(n,h.drag)
     const {reach,gain}=this.feel
+    if(h.compact){
+      // Track the first ~70 CSS px directly. Ease into a longer limit using
+      // a single radial distance so diagonals feel the same as straight pulls.
+      const knee=.94,room=1.23+reach*.37
+      const dx1=dx+h.start[0],dy1=dy+h.start[1],travel=hypot(dx1,dy1)
+      const wanted=travel*(1.045+.10*(gain-1))
+      const pulled=wanted<=knee?wanted:knee+room*tanh((wanted-knee)/room)
+      const ratio=travel?pulled/travel:0
+      h.target=[dx1*ratio,dy1*ratio]
+      return
+    }
     const reachLimit=reach*(this.center?.72:1)
     const s=n?reachLimit*tanh(n*gain/reachLimit)/n:1
     h.target=[dx*s,dy*s]
@@ -67,10 +79,19 @@ export class Jelly {
     // When the grip crosses the face, let the whole body follow. This
     // prevents the grabbed section from collapsing through the opposite side.
     const into=max(0,-d[0]*this.axis[0]-d[1]*this.axis[1])
-    const part=this.center?.88:coupling+(.67-coupling)*min(1,into*1.65)
+    let part=this.center?.88:coupling+(.67-coupling)*min(1,into*1.65)
+    if(h?.compact){
+      // Carry the weight of the face with a long tug. Limit only the local
+      // deformation so a fingertip crossing the eyes won't invert the mesh.
+      const n=hypot(...d)
+      const sideways=Math.abs(d[0]*this.axis[1]-d[1]*this.axis[0])
+      const across=clamp((sideways+2*into)/max(.001,n),0,1)
+      const give=this.center?.055:(1-coupling)*(.91-.55*across)
+      part=max(1-give,1-min(.98,.74*this.feel.reach)/max(.001,n))
+    }
     for(let j=0;j<2;j++){
       this.tip[j].step(d[j],dt,h?116:returnRate,h?.92:loss)
-      this.body[j].step(d[j]*part,dt,h?follow:returnRate*.83,h?.77:loss+.12)
+      this.body[j].step(d[j]*part,dt,h?(h.compact?follow+17:follow):returnRate*.83,h?.77:loss+.12)
     }
     this.press.step(h?.049:0,dt,returnRate*1.32,.47)
     this.twist.step(h?-d[0]*(this.center?.165:.085):0,dt,returnRate,.49)
