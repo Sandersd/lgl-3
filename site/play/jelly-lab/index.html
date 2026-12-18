@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff6df">
+  <title>Jelly Lab V2 · LooksGoodLabs</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='5' width='58' height='54' rx='17' fill='%23ff3823'/%3E%3Cpath stroke='white' stroke-width='18' stroke-linecap='round' d='M20 33h1m21 0h1'/%3E%3Cpath stroke='black' stroke-width='10' stroke-linecap='round' d='M20 34h1m21 0h1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+<canvas id="stage" tabindex="0" aria-label="Living jelly. Tap to poke. Drag the body or an eye to stretch it. Use both fingers for two grabs. Use the arrow keys to stretch, space to jiggle, M to mutate, R to reset."></canvas>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="9" cy="7" r="2.7"/><circle cx="15" cy="17" r="2.7"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 2 8M4 4v6h6"/></symbol>
+  <symbol id="i-grab" viewBox="0 0 24 24"><path d="M7 12V5.2a1.72 1.72 0 0 1 3.44 0V10 3.9a1.72 1.72 0 1 1 3.44 0V10 5.1a1.72 1.72 0 1 1 3.44 0V11 7.7a1.65 1.65 0 0 1 3.3 0v6c0 5-2.53 8.01-7.7 8.01-3 0-5.1-1.32-6.7-3.84l-3.44-5.14c-1.39-2.3 1.12-4.12 2.84-2.3L7 12z"/></symbol>
+  <symbol id="i-poke" viewBox="0 0 24 24"><path d="M9 14V6.7a1.74 1.74 0 1 1 3.48 0v5-1.4q2.15-1.3 3.13.77 2.05-.93 3 1.08 2.59-.18 2.39 3.23c-.16 3.28-1.12 4.8-2.2 6H10c-1.96-1.25-4.19-4.67-5.1-6.06-1.28-2 1.12-3.95 2.9-2.19L9 14ZM4 8a6.6 6.6 0 0 1 13-1.9"/></symbol>
+  <symbol id="i-squish" viewBox="0 0 24 24"><path d="M3 3.9h18M3 20h18M9 8h6c4 0 6.75 1.8 6.75 4s-2.75 4-6.75 4H9c-4 0-6.75-1.8-6.75-4S5 8 9 8z"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)"/><ellipse cx="12" cy="12" rx="4.4" ry="10" transform="rotate(-24 12 12)"/></symbol>
+  <symbol id="i-jiggle" viewBox="0 0 24 24"><path d="M3 12Q6-3 9 12t6 0 6 0M4 19l-2 1M18 4l2-2"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 32 32"><g transform="rotate(-15 16 16)"><rect x="4" y="4" width="24" height="24" rx="6" stroke-width="2.5"/><path stroke-width="4" d="M10.5 10.5h.05m11 0h.05M16 16h.05m-5.55 5.5h.05m11 0h.05"/></g></symbol>
+</svg>
+<header>
+  <h1 aria-label="Jelly Lab, version two">
+    <svg class="mark" viewBox="0 0 258 84" aria-hidden="true">
+      <g fill="currentColor" transform="skewX(-7) translate(10 0)">
+        <path d="M18 7Q12 8 12 15c0 5 4 7 9 6l10-1v22c0 8-3 11-7 11s-6-3-6-9c0-10-16-8-16 4 0 11 9 18 22 18 15 0 24-9 24-26V19c6-1 8-5 7-9s-5-5-12-5Z"/>
+        <path fill-rule="evenodd" d="M86 44c6-1 6-23-14-23-15 0-24 12-24 25 0 13 8 20 22 20 12 0 21-7 18-13-3-7-10 2-17 2-5 0-7-2-7-6ZM64 40c0-6 3-9 7-9 3 0 5 3 4 6z"/>
+        <path d="M91 16C91 4 108 1 108 12l-2 44c0 12-17 13-17 2zM110 10c1-10 18-12 17 0l-2 46c0 12-17 13-17 1z"/>
+        <path d="M126 32c0-12 16-14 16-5l1 15c0 10 8 6 9-1l1-13c2-10 17-11 17 0l-2 30c-2 17-10 24-25 24-15 0-24-9-16-15 5-5 10 3 17 3 5 0 8-3 8-11-12 8-26 2-26-13z"/>
+      </g>
+      <g transform="translate(174 3) rotate(-5)">
+        <path fill="var(--acid)" stroke="currentColor" stroke-width="3" d="M3 18Q4 10 14 10h47q10 0 10 11v29q0 10-11 10H12Q2 60 2 51Z"/>
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.7">
+          <path d="M13 23v22h8m18-13v13m0-7q0-8-6-7c-8 1-9 15 0 15 4 0 6-4 6-8zM49 22v23m0-7c0-9 13-10 13 0s-13 10-13 0Z"/>
+        </g>
+      </g>
+    </svg>
+  </h1>
+  <nav id="utilities" aria-label="Studio">
+    <button id="reset" title="Reset motion and view (R)" aria-label="Reset motion and view"><svg><use href="#i-reset"/></svg></button>
+    <button id="sound" title="Sound (S)" aria-label="Sound" aria-pressed="false"><svg><use href="#i-mute"/></svg></button>
+    <button id="full" title="Fullscreen (F)" aria-label="Fullscreen" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
+    <button id="settings" aria-expanded="false" aria-controls="lab" title="Lab controls (L)"><svg><use href="#i-lab"/></svg><span>Controls</span></button>
+  </nav>
+</header>
+<div id="tip" aria-hidden="true">pull my eyes!
+  <svg viewBox="0 0 128 68"><path d="M6 6C5 36 41 45 52 23c8-16-11-17-10 2 2 26 45 38 77 19m-17-6 18 5-11 16"/></svg>
+</div>
+<footer>
+  <div id="flavors" aria-label="Material" role="group">
+    <button title="Jelly (1)" aria-label="Jelly" style="--c:#ff3a19" aria-pressed="true"></button>
+    <button title="Slime (2)" aria-label="Slime" style="--c:#ace924"></button>
+    <button title="Rubber (3)" aria-label="Rubber" style="--c:#7454fe"></button>
+    <button title="Glass (4)" aria-label="Glass" style="--c:#29c5ff"></button>
+    <button title="Marshmallow (5)" aria-label="Marshmallow" style="--c:#ff88b1"></button>
+  </div>
+  <nav id="tools" aria-label="Touch tools">
+    <button data-mode="Grab" aria-pressed="true" title="Grab and pull (G)"><svg><use href="#i-grab"/></svg>Grab</button>
+    <button data-mode="Poke" title="Press and drag (P)"><svg><use href="#i-poke"/></svg>Poke</button>
+    <button data-mode="Squish" title="Squash the jelly (Q)"><svg><use href="#i-squish"/></svg>Squish</button>
+    <button data-mode="Spin" title="Orbit and flick (O)"><svg><use href="#i-spin"/></svg>Spin</button>
+    <i></i>
+    <button id="jiggle" title="Jiggle (Space)"><svg><use href="#i-jiggle"/></svg>Jiggle</button>
+  </nav>
+  <button id="mutate" title="Change creature (M)"><svg><use href="#i-dice"/></svg>Mutate</button>
+</footer>
+<div id="toast" role="status"></div>
+<div id="error" hidden>Jelly Lab needs WebGL 2. Open it in a browser with hardware acceleration enabled.</div>
+<aside id="lab" hidden></aside>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

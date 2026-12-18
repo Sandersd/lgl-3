@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#201934">
+<title>Eastbound · An interactive window</title>
+<meta name="description" content="Look through a sandstone arch from Utah into Manhattan at night. A spatial artwork for browsers and projectors.">
+<link rel="icon" href="./mark.svg">
+<link rel="preload" as="font" type="font/woff2" href="./vendor/bodoni.woff2" crossorigin>
+<link rel="stylesheet" href="eastbound.css">
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="i-camera"><rect x="2.5" y="5.5" width="13" height="13" rx="3"/><path d="M15.5 10l5.3-3.1q.8-.45.8.45v9.3q0 .9-.8.45L15.5 14z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-stop"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-project"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-exit"><path d="M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-audio"><path d="M3 10v4m4.5-8v12M12 3v18m4.5-14v10M21 10v4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-mute"><path d="M2.5 9h4l5-4v14l-5-4h-4zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-settings"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-center"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pointer"><path d="m4 3 6 17 2.7-7.4L20 10z"/></symbol>
+</svg>
+<main id="stage">
+  <canvas id="scene" aria-label="A sunlit Utah canyon with a sandstone portal looking into Manhattan at night. Move the pointer, drag, or use the arrow keys to look around."></canvas>
+  <div id="veil"></div>
+  <div id="loading" aria-hidden="true"><img src="mark.svg" width="52" height="52" alt=""><span>Eastbound</span></div>
+  <header class="chrome">
+   <h1><img src="mark.svg" alt="">Eastbound</h1>
+   <nav aria-label="Experience">
+    <button class="round" id="audio" aria-label="Turn on sound" title="Turn on sound (M)" aria-pressed="false"><svg><use href="#i-mute"/></svg></button>
+    <button class="round" id="settings" aria-label="Settings" aria-controls="panel" title="Settings (S)" aria-expanded="false"><svg><use href="#i-settings"/></svg></button>
+   </nav>
+  </header>
+  <footer class="chrome">
+    <div id="hint"><svg><use href="#i-pointer"/></svg><span id="guide">Move your cursor to look around</span></div>
+    <div id="actions">
+     <button id="camera" aria-pressed="false" title="Head tracking (H)"><svg><use href="#i-camera"/></svg><span>Enable camera</span></button>
+     <button id="project" title="Projector mode (F)" aria-pressed="false"><svg><use href="#i-project"/></svg><span>Projector mode</span></button>
+    </div>
+  </footer>
+  <section id="panel" hidden aria-label="Settings">
+    <div class="row head"><h2>Settings</h2><button aria-label="Close settings" id="dismiss"><svg><use href="#i-close"/></svg></button></div>
+    <div class="row"><span>Head tracking</span><span id="status">Camera off</span></div>
+    <p id="privacy">Face detection runs on this device. Video stays in your browser.</p>
+    <div id="preview" hidden></div>
+    <label id="devices" class="row" hidden>Camera<select id="source"></select></label>
+    <button id="center"><svg><use href="#i-center"/></svg>Recenter view <kbd>C</kbd></button>
+    <div class="row"><label for="gain">Movement</label><output for="gain">100%</output></div>
+    <input id="gain" type="range" min="30" max="180" step="5" value="100">
+    <label class="row" for="flip">Reverse horizontal movement<input type="checkbox" id="flip" role="switch"></label>
+    <label class="row" for="quality">Resolution<select id="quality"><option value="0">Performance</option><option value="1" selected>Balanced</option><option value="2">High</option></select></label>
+    <div class="divider"></div>
+    <p id="projectionGuide">Move the browser window to your projector, then press F. Tap the scene to reveal controls. Press Esc to exit.</p>
+    <div class="keys"><span><kbd>H</kbd> Camera</span><span><kbd>M</kbd> Sound</span><span><kbd>F</kbd> Fullscreen</span></div>
+    <div id="compat" hidden>Illustrated view. Enable WebGL 2 for the full 3D scene.</div>
+  </section>
+  <div id="notice" role="status" aria-live="polite"></div>
+</main>
+<script type="module" src="eastbound.js"></script>
+</body>
+</html>

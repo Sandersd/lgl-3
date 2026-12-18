@@ -1,0 +1,55 @@
+@font-face{font-family:Fraunces;src:url("lib/fraunces.ttf");font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url("lib/dm-sans.ttf");font-weight:700;font-display:swap}
+:root{--paper:#fff8e5;--ink:#76122b;--red:#cd1438;--edge:clamp(18px,3vw,46px);--high:#ff73a9;--low:#d91436}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,h1{margin:0}
+body,main,#stage{height:100%;width:100%;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+body{font:700 1rem DM,sans-serif;user-select:none;background:var(--red);color:var(--paper)}
+#stage{touch-action:none;cursor:grab;outline:0}
+#stage:active{cursor:grabbing}
+.symbols{position:absolute;width:0;height:0}
+header,footer{position:absolute;z-index:2;display:flex;pointer-events:none;align-items:center;left:0;right:0}
+header{top:max(env(safe-area-inset-top),clamp(19px,3.8vh,46px));padding:0 var(--edge);justify-content:space-between}
+h1{font:italic 700 clamp(2rem,3.5vw,3.7rem)/1 Fraunces,Georgia,serif;letter-spacing:-.075em;transform:rotate(-5deg) skewX(-6deg);text-shadow:0 .046em 0 var(--ink),0 .07em .1em #48000f55}
+h1 span{position:absolute;left:100%;top:-6%;display:block;font-size:1em}
+h1 svg{position:absolute;width:.57em;height:.57em;filter:drop-shadow(0 .03em var(--ink))}
+h1 svg+svg{width:.32em;height:.32em;left:.36em;top:.45em}
+nav{pointer-events:auto;display:flex;align-items:center;gap:10px}
+button{font:inherit;border:0;appearance:none;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:.47em;padding:0 1.1em;height:46px;border-radius:100px;background:transparent;transition:background-color .15s,transform .19s;color:var(--ink);touch-action:manipulation}
+header button,#dock{background:var(--paper);box-shadow:0 3px 0 var(--ink),0 6px 18px #53082038}
+header button{padding:0;width:45px;height:45px}
+button svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.95;stroke-linejoin:round;stroke-linecap:round}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sample{width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--low) 25%,var(--high) 25% 50%,var(--low) 50% 75%,var(--high) 75%);box-shadow:inset 0 0 0 1.25px var(--ink);transform:rotate(17deg);transition:transform .45s}
+footer{flex-direction:column;bottom:calc(env(safe-area-inset-bottom) + clamp(22px,4.6vh,58px));gap:15px}
+#guide{font-size:1rem;letter-spacing:-.02em;text-shadow:0 1px 2px #6c021f,0 2px 7px #56000de6;transition:opacity .6s}
+#dock{gap:3px;border-radius:100px;padding:6px}
+#dock button{letter-spacing:-.025em}
+#dock hr{border:0;width:1px;background:var(--ink);opacity:.27;height:24px;margin:0 3px}
+#resetBtn{padding:0;width:46px}
+#flow[aria-pressed=true]{background:var(--red);color:var(--paper)}
+@media(hover:hover){button:hover{transform:translateY(-2px);background-color:#fffdf6}#dock button:hover{background-color:color-mix(in srgb,var(--red) 10%,var(--paper))}#palette:hover .sample{transform:rotate(107deg)}}
+button:active{transform:scale(.92)}
+#status,#error{pointer-events:none;position:absolute;top:12%;left:50%;transform:translateX(-50%);padding:10px 17px;border-radius:18px;color:var(--ink);background:var(--paper);box-shadow:0 3px 0 var(--ink);max-width:90%}
+#status{opacity:0;transition:opacity .25s;white-space:nowrap}
+#status.show{opacity:1}
+#error{top:50%}
+@media(max-width:670px){
+ header{padding:0 16px}h1{font-size:clamp(1.43rem,6.3vw,2rem)}
+ header button{width:40px;height:40px}nav{gap:7px}
+ #dock{gap:1px;padding:5px}
+ #dock button{padding:0 clamp(6px,2.7vw,15px);font-size:.91rem;gap:5px;height:43px}
+ #dock #resetBtn{width:39px;padding:0}
+ #dock button svg{width:1.15rem}
+ #guide{font-size:.94rem}
+ footer{bottom:calc(env(safe-area-inset-bottom) + 24px)}
+}
+@media(max-width:365px){#dock button{padding:0 7px;font-size:.875rem}header button{width:35px;height:35px}header nav{gap:5px}}
+@media(max-height:540px){header{top:12px}header button{width:36px;height:36px}h1{font-size:1.65rem}
+footer{bottom:13px}#dock{padding:4px}#dock button{height:35px;font-size:.88rem}#guide{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header,footer{transition:opacity .32s}
+.clean header,.clean footer{opacity:0}
+.clean nav{pointer-events:none}
+.clean #stage{cursor:none!important}
+@media (min-aspect-ratio: 8/5) and (max-aspect-ratio: 19/10) and (min-height:541px){h1{font-size:min(3.16vw,3.7rem)}header{top:3.05vh}}

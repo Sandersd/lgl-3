@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Looks Good Labs | Creative Development Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cbc0fb">
+<meta name="description" content="An independent creative development studio led by Dylan Sanders. Interactive websites, 3D product experiences and digital installations. Play with six experiments in the browser.">
+<meta property="og:title" content="Looks Good Labs">
+<meta property="og:description" content="An independent creative studio for interactive websites, 3D experiences and installations.">
+<link rel="canonical" href="https://looksgoodlabs.com/">
+<meta property="og:url" content="https://looksgoodlabs.com/">
+<meta property="og:site_name" content="Looks Good Labs">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://looksgoodlabs.com/assets/studio.jpg">
+<meta property="og:image:alt" content="Looks Good Labs and a smiling liquid chrome flower">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/petal.jpg">
+<link rel="icon" href="eyes.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="assets/700Bold.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="assets/400Regular.woff" crossorigin>
+<link rel="stylesheet" href="main.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="spark" viewBox="0 0 54 68"><path d="M27 0C30 26 34 30 54 34C34 37 30 42 27 68C24 42 20 37 0 34C20 30 24 26 27 0Z"/></symbol>
+<symbol id="burst" viewBox="0 0 44 44"><path d="M22 0v44M0 22h44M6.5 6.5l31 31m0-31-31 31" stroke-width="6" stroke="currentColor"/></symbol>
+<symbol id="cross" viewBox="0 0 20 20"><path d="M3 3 17 17M17 3 3 17" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M4 2q0-2 2-1l12 8q1.6 1 0 2L6 19q-2 1-2-1Z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20" stroke-width="2" stroke="currentColor"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M2 4.5h20v15H2zm0 0 10 9 10-9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
+<main id="top">
+<section class="hero">
+<header class="top wrap">
+<a class="brand" aria-label="Looks Good Labs home" href="#top"><img src="eyes.svg" alt="" width="76" height="50"><b>LGL</b></a>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#playground">Playground</a><a href="#studio">Studio</a></nav>
+<a class="primary project" href="mailto:hello@empireworkroom.com" data-contact>Start a project<svg><use href="#burst"/></svg></a>
+<button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<div class="cover wrap">
+<div class="intro">
+<h1><span>Looks</span> <span>Good</span> <span>Labs<sup aria-hidden="true">™</sup></span></h1>
+<p>Independent creative studio building interactive websites and 3D experiences.</p>
+</div>
+<div class="portrait">
+<div class="shadow"></div>
+<div class="backup"></div>
+<canvas id="bloom" tabindex="0" role="button" aria-label="Chrome flower. Drag to stretch or press Space to bounce."></canvas>
+<svg class="grip" viewBox="0 0 1000 1000" aria-hidden="true"><path fill="transparent" stroke="transparent" vector-effect="non-scaling-stroke"/></svg>
+<div class="touch" aria-hidden="true"><span>Pull me!</span><svg viewBox="0 0 88 57"><path d="M3 6C17 41 57 55 82 20M61 27q12-2 22-9l-3 23"/></svg></div>
+<svg class="twinkle first"><use href="#spark"/></svg>
+<svg class="twinkle second"><use href="#spark"/></svg>
+<svg class="twinkle third"><use href="#spark"/></svg>
+<div class="finishes" role="group" aria-label="Choose a shape and material">
+<button title="Chrome flower, smooth and springy" aria-label="Chrome flower, smooth and springy" aria-pressed="true"><i></i></button>
+<button title="Bubblegum heart, soft and stretchy" aria-label="Bubblegum heart, soft and stretchy" aria-pressed="false"><i></i></button>
+<button title="Lemon star, quick and bouncy" aria-label="Lemon star, quick and bouncy" aria-pressed="false"><i></i></button>
+</div>
+</div>
+</div>
+</section>
+<section id="work" class="wrap block">
+<div class="section-title"><h2>Selected work</h2><span class="index-note">Client projects</span></div>
+<div class="client-grid">
+<a class="client" href="#work/bullpen"><div class="art"><canvas data-plate="bullpen" aria-hidden="true"></canvas></div>
+<div class="caption"><div><h3>Bullpen.fi</h3><p>Live trading charts</p></div><span class="round"><svg><use href="#plus"/></svg></span></div></a>
+<a class="client" href="#work/predicate"><div class="art"><canvas data-plate="predicate" aria-hidden="true"></canvas></div>
+<div class="caption"><div><h3>Predicate</h3><p>Web interface for onchain policy</p></div><span class="round"><svg><use href="#plus"/></svg></span></div></a>
+</div>
+</section>
+<section id="playground" class="dark">
+<div class="wrap block">
+<div class="section-title"><h2>Playground<span class="accent"><svg><use href="#burst"/></svg></span></h2>
+<button class="random" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7" r="1.7"/><circle cx="17" cy="17" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="17" cy="7" r="1.7"/><circle cx="7" cy="17" r="1.7"/></svg>Surprise me</button></div>
+<div id="experiments"></div>
+<noscript>Enable JavaScript to open the interactive experiments.</noscript>
+</div>
+</section>
+<section id="studio" class="wrap block">
+<div class="about">
+<h2>The studio</h2>
+<div>
+<p class="manifesto">Looks Good Labs is the independent studio of <span>Dylan Sanders</span>, a software engineer and digital artist.</p>
+<p class="about-more">My background spans smart home interfaces at Josh.ai and the VOX universe at Gala Games. Today, I partner directly with founders and design teams, from the first playable prototype through launch.</p>
+</div>
+</div>
+<div class="services">
+<h3>What we build</h3>
+<div>
+<details><summary>Websites &amp; digital products<svg><use href="#plus"/></svg></summary><p>Launch sites, brand experiences and interfaces for products with live data. I handle creative direction, front-end engineering, performance and launch.</p></details>
+<details><summary>Interactive 3D<svg><use href="#plus"/></svg></summary><p>Put a product in someone’s hands before it ships. Explore finishes, take a mechanism apart, or move through a scene built for the browser.</p></details>
+<details><summary>Installations &amp; projection<svg><use href="#plus"/></svg></summary><p>Turn a screen or a wall into something visitors influence with movement. Prototypes pair real-time graphics with camera input, sound and projection.</p></details>
+</div>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap block">
+<div class="pitch"><h2>Let’s play.</h2><a href="mailto:hello@empireworkroom.com" class="primary project" data-contact>Start a project<svg><use href="#burst"/></svg></a></div>
+<div class="sign"><a href="#top" class="brand" aria-label="Back to top"><img src="eyes.svg" alt="" width="76" height="50"><b>LGL</b></a>
+<a class="email" data-email href="mailto:hello@empireworkroom.com">hello@empireworkroom.com</a>
+<div class="social"><a href="https://www.instagram.com/looksgoodlabs/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/looks-good-labs/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/looksgoodlabs" target="_blank" rel="noopener noreferrer">X</a></div><a href="#top">Back to top</a></div>
+</div>
+</footer>
+<dialog id="stage" aria-labelledby="playing"><div class="player-bar">
+<button class="close" data-close><svg><use href="#cross"/></svg>Close</button><h2 id="playing"></h2><button id="share" aria-label="Share this experiment" title="Share experiment"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 15l6-6M11 6l2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg><span>Share</span></button><button id="like" aria-label="Start a project referencing this experiment">Build <span>something </span>like this</button>
+<button id="next">Next<span> experiment</span></button></div><div class="screen" id="screen"></div><div class="share-message" role="status" hidden></div></dialog>
+<dialog id="detail" aria-labelledby="caseName"><button class="exit" data-close aria-label="Close project"><svg><use href="#cross"/></svg></button>
+<div class="case-art"><canvas aria-hidden="true"></canvas></div>
+<div class="case-copy"><span>Client work</span><h2 id="caseName"></h2><p id="caseText"></p><p id="caseNote"></p>
+<div class="case-buttons"><a class="primary" href="#project">Start a project<svg><use href="#burst"/></svg></a><a id="visit" target="_blank" rel="noopener noreferrer">Visit client</a></div></div></dialog>
+<dialog id="brief" aria-labelledby="briefHeading"><button class="exit" data-close aria-label="Close contact"><svg><use href="#cross"/></svg></button>
+<h2 id="briefHeading">Start a project</h2>
+<p>Send Dylan a brief or <a class="book" href="https://calendly.com/l-g-l/15-min-chat" target="_blank" rel="noopener noreferrer">book a call</a>.</p>
+<form id="inquiry">
+<fieldset><legend>What are you making?</legend>
+<label><input type="radio" name="kind" value="Website" checked><span>Website</span></label>
+<label><input type="radio" name="kind" value="3D experience"><span>3D experience</span></label>
+<label><input type="radio" name="kind" value="Installation"><span>Installation</span></label>
+<label><input type="radio" name="kind" value="Other"><span>Other</span></label>
+</fieldset>
+<div id="reference" hidden><span></span><button type="button" aria-label="Remove reference"><svg><use href="#cross"/></svg></button></div>
+<label for="idea">The idea</label>
+<textarea id="idea" name="idea" placeholder="What should someone see, feel or do?" maxlength="1300"></textarea>
+<label for="timing">Budget &amp; timing <small>Optional</small></label>
+<input id="timing" name="timing" placeholder="A range or launch date" maxlength="140">
+<button class="primary draft" type="submit"><svg><use href="#mail"/></svg>Open email draft</button>
+<p role="status" id="compose">Review and send in your email app.</p>
+<div class="direct"><a class="email" data-email href="mailto:hello@empireworkroom.com">hello@empireworkroom.com</a><div class="copies"><button type="button" id="copy">Copy email</button><button type="button" id="copy-brief">Copy brief</button></div></div>
+</form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#17181b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tensile V2 · LooksGoodLabs</title>
+<meta name="description" content="A chain instrument. Play the links, twist a magnetic field, record pin motion and draw laser strings.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three/webgpu":"./engine/three.webgpu.min.js","three/tsl":"./engine/three.tsl.min.js"}}</script>
+<link rel="modulepreload" href="engine/three.core.min.js">
+<link rel="modulepreload" href="engine/three.webgpu.min.js">
+<link rel="modulepreload" href="engine/three.tsl.min.js">
+</head>
+<body>
+<main>
+<header>
+<h1><img src="mark.svg" width="48" height="42" alt="">Tensile<sup>V2</sup></h1>
+<div id="hint" role="status">Sweep across the chains to play</div>
+<div class="row" id="preferences">
+<button id="ghost" aria-label="Play Ghost duet" aria-pressed="false" title="Play Ghost duet (H)"><svg viewBox="0 0 24 24"><path d="M4 20.5V11a8 8 0 0 1 16 0v9.5l-4-2.7-4 2.7-4-2.7z"/><path stroke-width="2.4" d="M9 10v2m6-2v2"/></svg><span>Ghost</span></button>
+<button id="sound" title="Enable sound (M)" aria-label="Enable sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16.5 9.5 5 5m-5 0 5-5"/><path class="on" d="M15.8 8.5q3 3.5 0 7m3-10q5.7 6.5 0 13"/></svg><span class="off">Sound off</span><span class="on">Sound on</span></button>
+<button id="pause" title="Pause (Space)" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" stroke-width="2.7" d="M8.4 6v12m7.2-12v12"/><path class="on" d="M7 5 19 12 7 19Z" fill="currentColor"/></svg></button>
+<button id="settings" title="Physics settings" aria-label="Physics settings" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/></svg></button>
+<button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg></button>
+</div>
+</header>
+<section id="well" aria-label="Chain chamber">
+  <canvas id="room" aria-hidden="true"></canvas>
+  <canvas id="shadows" aria-hidden="true"></canvas>
+  <canvas id="metal" aria-hidden="true"></canvas>
+  <canvas id="surface" tabindex="0" aria-label="Sweep over chains to play. A S D G J K L and semicolon play notes. Keys 1 through 8 select a tool. Arrow keys tilt gravity. M toggles sound. H starts a Ghost duet. R resets. I hides the controls."></canvas>
+  <div id="loading" role="status"><img src="mark.svg" width="46" height="46" alt=""><span>Preparing the chamber</span></div>
+  <div id="gauge" hidden><i></i><span></span></div>
+</section>
+<footer>
+<div id="swatches" class="row" role="group" aria-label="New chain finish"></div>
+<div id="toolbar" class="row" role="group" aria-label="Chain tools">
+<button data-tool="bow" aria-pressed="true" title="Bow (1)">
+<svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Bow</button>
+<button data-tool="flux" aria-pressed="false" title="Flux (2)">
+<svg viewBox="0 0 24 24"><path d="M4 4v9a8 8 0 0 0 16 0V4h-5v9a3 3 0 0 1-6 0V4ZM4 9h5m6 0h5"/></svg>Flux</button>
+<button data-tool="loop" aria-pressed="false" title="Loop (3)">
+<svg viewBox="0 0 24 24"><path d="M17 6h-7a6 6 0 0 0 0 12h4a6 6 0 0 0 5.7-4.2M14 2l4 4-4 4"/></svg>Loop</button>
+<button data-tool="wire" aria-pressed="false" title="Wire (4)">
+<svg viewBox="0 0 24 24"><path d="M6.7 17.3 17.3 6.7M2 10h4m-1.2-5.2 2.8 2.8M10 2v4m12 8h-4m1.2 5.2-2.8-2.8M14 22v-4"/><circle cx="5" cy="19" r="2.1"/><circle cx="19" cy="5" r="2.1"/></svg>Wire</button>
+<button data-tool="chain" aria-pressed="false" title="Chain (5)">
+<svg viewBox="0 0 24 24"><path d="m10 7 3.6-3.6a5 5 0 1 1 7 7L17 14m-3 3-3.6 3.6a5 5 0 0 1-7-7L7 10m1 6 8-8"/></svg>Chain</button>
+<button data-tool="cut" aria-pressed="false" title="Cut (6)">
+<svg viewBox="0 0 24 24"><circle cx="5.4" cy="6" r="3.1"/><circle cx="5.4" cy="18" r="3.1"/><path d="m7.8 8 13 12M7.8 16 21 4"/></svg>Cut</button>
+<button data-tool="weld" aria-pressed="false" title="Weld (7)">
+<svg viewBox="0 0 24 24"><path d="m4.6 21 7.5-7.5-1.7-1.7L3 19.3zM12 13.5 15 10.5m0-4v-4m3.1 5.4 2.7-2.7M19 11h3m-4.4 3.2 2.6 2.6M11.8 7.4 9.2 4.8"/></svg>Weld</button>
+<button data-tool="pulse" aria-pressed="false" title="Pulse (8)">
+<svg viewBox="0 0 24 24"><path d="M1.7 12h4l3-8.5 6.1 17 3.1-8.5h4.4"/></svg>Pulse</button>
+</div>
+<div id="actions" class="row">
+<button id="undo" title="Undo (Ctrl or Cmd + Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10.5a6.5 6.5 0 0 1 6.5 6.5V19"/></svg>Undo</button>
+<button id="clear" title="Clear chamber (C)"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6.5V4h6v2.5M6 7l.8 12.6q.1 1.4 1.6 1.4h7.2q1.5 0 1.6-1.4L18 7m-8 3v7m4-7v7"/></svg>Clear</button>
+</div>
+</footer>
+<section id="panel" hidden aria-label="Physics settings">
+<div class="row paneltop"><h2>Physics</h2><button id="close" aria-label="Close settings"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
+<label>Gravity <output for="gravity">1.0 g</output><input id="gravity" type="range" min="0" max="2" step=".1" value="1"></label>
+<label>New chain length <output for="length">100%</output><input id="length" type="range" min="50" max="160" step="5" value="100"></label>
+<label>Breaking strain <output for="strain">6%</output><input id="strain" type="range" min="2" max="18" step="1" value="6"></label>
+<label>Time scale <output for="time">1×</output><input id="time" type="range" min="10" max="150" step="10" value="100"></label>
+<label class="tick">View follows cursor<input id="parallax" type="checkbox" checked></label>
+<button id="hide">Hide controls (I)</button>
+<button id="reset">Restore opening scene</button>
+</section>
+<button id="show" aria-label="Show controls" title="Show controls (I)"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/></svg></button>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
