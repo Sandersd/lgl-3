@@ -1,5 +1,5 @@
 import * as T from './play/jelly-lab/lib/three.module.min.js'
-import {Jelly,clamp,feels} from './spring.js?v=free2'
+import {Jelly,clamp,feels} from './spring.js?v=compact3'
 import {surface} from './skin.js'
 const {PI,sin,cos,sqrt,hypot,min,max,exp,abs}=Math
 const V=T.Vector3

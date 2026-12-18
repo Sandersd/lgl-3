@@ -36,7 +36,7 @@ function fallback(){
   canvas.setAttribute('aria-hidden','true')
   $('.finishes').hidden=true
 }
-import('./mascot.js?v=free2').then(m=>{
+import('./mascot.js?v=compact3').then(m=>{
   mascot=m.build(canvas)
   if(!mascot)fallback()
   else{

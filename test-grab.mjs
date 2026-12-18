@@ -73,7 +73,23 @@ for (const feel of feels) {
     }
   })
 
-  test(feel.name + ' compact full reach in eight directions from face and rim', t => {
+  test(feel.name + ' compact keeps short pulls direct and softens long pulls', () => {
+    const toy = new Jelly()
+    toy.feel = feel
+    toy.grab(0,0,0,axis,true,true)
+    let previous = 0
+    for (const distance of [.45,.9,1.5,2.5,5]) {
+      toy.move(0,distance,distance*1000)
+      advance(toy,500)
+      const y = toy.body[1].x
+      assert.ok(y > previous, 'resistance stays progressive')
+      if (distance === .45) assert.ok(Math.abs(y-distance) < .013, 'no initial dead zone')
+      if (distance === 5) assert.ok(y > 1.8 && y < 2.06, 'keep long drags close to home')
+      previous = y
+    }
+  })
+
+  test(feel.name + ' compact pulls in eight directions from face and rim', t => {
     for (const center of [true,false]) {
       let minTravel = Infinity
       for (const hz of [30,60,120]) for (const dir of directions) {
