@@ -89,6 +89,11 @@ assert(html.includes('id="copy-brief"')&&html.includes('id="share"'))
 assert(js.includes("camera 'none'")&&js.includes("camera 'self'"))
 assert(js.includes("microphone 'none'"))
 for(const f of ['main.js','mascot.js','skin.js','spring.js','client-graphics.js','contact.js']){
- for(const m of read('dist/'+f).matchAll(/(?:from |import\()['"]([.][^'"]+)['"]/g))verify('dist/'+m[1])
+ for(const m of read('dist/'+f).matchAll(/(?:from |import\()['"]([.][^'"]+)['"]/g))verify('dist/'+m[1].split(/[?#]/)[0])
 }
+assert(html.includes('data-layout="compact"'))
+assert(html.includes('href="mobile.css'))
+assert(!html.includes('layout=roomy'))
 console.log('Launch checks passed.')
+
+import './test-grab.mjs'

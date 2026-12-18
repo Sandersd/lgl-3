@@ -1,0 +1,32 @@
+/* Only the moving silhouette captures gestures. The margins scroll normally. */
+@media(max-width:760px){
+  .hero{--size:min(74vw,max(216px,37svh),385px)}
+  .portrait{width:var(--size)}
+  .portrait .touch{left:-6%;top:72%;font-size:clamp(1.26rem,5.5vw,1.8rem)}
+  .portrait .touch svg{width:1.82em;height:1.18em;left:2.65em}
+  .finishes{bottom:-6%}
+  .finishes button{width:44px}
+  [data-layout=compact] .top{height:clamp(64px,8.1svh,74px)}
+  [data-layout=compact] .cover{padding-top:2vw;padding-bottom:6vw}
+  [data-layout=compact] .portrait{margin:-1.5vw 0 1.25rem}
+  [data-layout=compact] .intro p{font-size:clamp(1.03rem,4.7vw,1.45rem);margin-top:4vw}
+  [data-layout=compact] #work{padding-top:clamp(1.85rem,4.8svh,3rem)}
+  [data-layout=compact] #work .section-title{margin-bottom:1.4rem}
+}
+@media(max-width:365px){
+  .portrait .touch{left:-10%;top:71%}
+  .finishes{bottom:-8%}
+}
+
+@media(max-width:760px){
+  [data-layout=compact] .portrait.ready:not(.flat) .grip path{
+    stroke-width:clamp(32px,10vw,42px);stroke-linejoin:round;touch-action:none
+  }
+  [data-layout=compact] .grip{touch-action:none;transform-box:border-box}
+  [data-layout=compact] .portrait{touch-action:auto;-webkit-touch-callout:none}
+  [data-layout=compact] .portrait.extended{z-index:4}
+  [data-layout=compact] .hero:has(.extended){overflow:visible;z-index:1}
+  [data-layout=compact] .finishes{transition:opacity .18s}
+  [data-layout=compact] .extended .finishes{opacity:.17}
+  [data-layout=compact] .extended .twinkle{opacity:.25}
+}

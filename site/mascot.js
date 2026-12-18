@@ -1,5 +1,5 @@
 import * as T from './play/jelly-lab/lib/three.module.min.js'
-import {Jelly,clamp,feels} from './spring.js'
+import {Jelly,clamp,feels} from './spring.js?v=free2'
 import {surface} from './skin.js'
 const {PI,sin,cos,sqrt,hypot,min,max,exp,abs}=Math
 const V=T.Vector3
@@ -145,6 +145,9 @@ export function build(canvas){
   const follow=new T.Vector2(),coat=shade.uniforms.coat.value
   let visible=true,paused=false,contextLost=false,showing=0,raf=0,last=0,t=0,blink=2.5
   let hold=null,moving=true,quality=0,fade=0,wink=0,turn=0
+  const narrow=matchMedia('(max-width:760px)')
+  const compact=()=>narrow.matches&&document.documentElement.dataset.layout==='compact'
+  let offsetX=0,offsetY=0
   const initial=canvas.getAttribute('aria-label')
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -156,7 +159,9 @@ export function build(canvas){
   function point(e){
     const b=canvas.getBoundingClientRect()
     mouse.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2)
-    return [mouse.x*half,mouse.y*half]
+    // Raycasting is relative to the moving canvas. Pointer deltas must stay
+    // in the fixed frame of the header, including after a direction reversal.
+    return [mouse.x*half+offsetX,mouse.y*half+offsetY]
   }
   function grip(x,y,time){
     // Map hits back to the resting skin. A near miss within the outside
@@ -168,11 +173,11 @@ export function build(canvas){
       const {a,b,c}=hit.face
       q=new V().fromBufferAttribute(skin.coord,a).add(project.fromBufferAttribute(skin.coord,b)).add(project.fromBufferAttribute(skin.coord,c)).multiplyScalar(1/3)
     }else{
-      q=root.worldToLocal(new V(x,y,0))
+      q=root.worldToLocal(new V(x-offsetX,y-offsetY,0))
     }
     const len=hypot(q.x,q.y)
     skin.remember();fade=1
-    toy.grab(x,y,time,len>.01?[q.x/len,q.y/len]:[0,1],len<.53)
+    toy.grab(x,y,time,len>.01?[q.x/len,q.y/len]:[0,1],len<(compact()?.63:.53),compact())
   }
   // Short, unlabelled bursts use the same four-point glints as the poster.
   function glints(x,y,n=5){
@@ -208,7 +213,7 @@ export function build(canvas){
     if(hold)end({pointerId:hold.id,timeStamp:performance.now(),type:'cancel'})
   }
   function down(e){
-    if(hold||paused||contextLost||e.button!==0)return
+    if(hold||paused||contextLost||e.button!==0||e.isPrimary===false)return
     e.preventDefault()
     const [x,y]=point(e)
     area.setPointerCapture(e.pointerId);hold={id:e.pointerId,x,y}
@@ -245,18 +250,30 @@ export function build(canvas){
     const angle=feels.reduce((sum,item,i)=>sum+item.turn*coat.getComponent(i),0)
     root.rotation.set(-.057+.073*sin(t*.8)+follow.y*.6,-.125+cos(t*.88)*.072+follow.x*.78,angle+.041*sin(t*1.18)+toy.twist.x)
     const bx=toy.body[0].x,by=toy.body[1].x
-    root.position.set(.015+bx,bob+.052+by,0)
+    // Slide the small drawing buffer with the body. The grip overlay follows
+    // the same transform, leaving the full buffer available to the elastic edge.
+    const mobile=compact()
+    if(mobile||offsetX||offsetY){
+      offsetX=mobile?bx:0;offsetY=mobile?by:0
+      const dx=offsetX*50/half,dy=-offsetY*50/half
+      const move=mobile?'translate('+dx+'%,'+dy+'%)':''
+      canvas.style.transform=catcher.style.transform=move
+    }
+    root.position.set(.015+bx-offsetX,bob+.052+by-offsetY,0)
     root.scale.set(1+.16*press,1-.18*press,1)
     const active=toy.motion>1e-4||fade>0||changing
     if(moving||active||toy.active){
       // The pointer delta is in screen coordinates. Undo the mascot rotation
       // so even a diagonal pull lands underneath the original fingertip.
       stretch.set(toy.tip[0].x-bx,toy.tip[1].x-by,0)
+      if(mobile)stretch.clampLength(0,1.02)
       stretch.applyQuaternion(inv.copy(root.quaternion).invert()).divide(root.scale)
       fade*=exp(-dt*21);if(fade<.0002)fade=0
       skin.deform(toy,coat,stretch,fade)
     }
     moving=active
+    if(mobile)parent.classList.toggle('extended',!!hold||Math.abs(by)>.8)
+    else parent.classList.remove('extended')
     const tension=min(1,stretch.length()),soft=1-coat.x
     face.position.set(0,0,.024*soft)
     grin.scale.x=1-.21*tension
@@ -307,3 +324,4 @@ export function build(canvas){
     pause(is){paused=is;cancel();if(!is)invalidate()}
   }
 }
+
