@@ -36,9 +36,9 @@ export class Jelly {
     h.drag=max(n,h.drag)
     const {reach,gain}=this.feel
     if(h.compact){
-      // Track the first ~70 CSS px directly. Ease into a longer limit using
-      // a single radial distance so diagonals feel the same as straight pulls.
-      const knee=.94,room=1.23+reach*.37
+      // Short pulls stay direct. Ease in resistance sooner and keep the
+      // same travel limit in every direction, including diagonals.
+      const knee=.60,room=1.12+reach*.30
       const dx1=dx+h.start[0],dy1=dy+h.start[1],travel=hypot(dx1,dy1)
       const wanted=travel*(1.045+.10*(gain-1))
       const pulled=wanted<=knee?wanted:knee+room*tanh((wanted-knee)/room)
