@@ -54,8 +54,19 @@ import fs from 'node:fs'
 import path from 'node:path'
 const read=p=>fs.readFileSync(p,'utf8')
 const html=read('dist/index.html'),js=read('dist/main.js')
-const names=['jelly-lab','tensile','silver-service','grainfield','eastbound','spice-drift']
 const verify=file=>assert(fs.existsSync(file)&&fs.statSync(file).size>0,'Missing '+file)
+const featured=['silver-service','jelly-lab','tensile','copy-derby','grainfield','pet-the-dark']
+const names=[...featured,'eastbound','spice-drift']
+const active=js.split('const toys=[')[1].split('\n]')[0]
+assert.deepEqual([...active.matchAll(/\['([^']+)'/g)].map(m=>m[1]),featured)
+assert(js.includes('playable.findIndex')&&js.includes('of toys)'))
+for(const name of ['copy-derby','pet-the-dark']){
+  const dir='dist/play/'+name
+  for(const file of fs.readdirSync(dir).filter(f=>/\.(css|js)$/.test(f))){
+    for(const m of read(dir+'/'+file).matchAll(/(?:from\s*|import\(|url\()['"]?([.\w/-]+\.[a-z0-9]+)/g))
+      verify(path.join(dir,m[1]))
+  }
+}
 for(const name of names){
   assert(js.includes("['"+name+"',"))
   verify('dist/assets/'+name+'.jpg')
@@ -65,14 +76,14 @@ for(const f of ['studio.jpg','petal.jpg','400Regular.woff','700Bold.woff','cavea
 for(const file of ['dist/index.html',...names.map(v=>'dist/play/'+v+'/index.html')]){
   const folder=path.dirname(file),src=read(file)
   for(const m of src.matchAll(/\s(?:src|href)="([^"]+)"/g)){
-    if(!/^(#|https?:|mailto:|data:)/.test(m[1]))verify(path.resolve(folder,m[1]))
+    if(!/^(#|https?:|mailto:|data:)/.test(m[1]))verify(path.resolve(folder,m[1].split(/[?#]/)[0]))
   }
 }
 const ids=Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1])
 assert.equal(new Set(ids).size,ids.length)
 assert(html.includes('https://calendly.com/l-g-l/15-min-chat'))
 assert(html.includes('hello@empireworkroom.com'))
-console.log('All six experiment entry points, linked HTML assets, studio previews, identifiers and inquiry paths passed.')
+console.log('All six featured experiments, both earlier entry points, linked HTML assets, studio previews, identifiers and inquiry paths passed.')
 assert(html.includes('<link rel="canonical" href="https://looksgoodlabs.com/">'))
 assert(html.includes('id="copy-brief"')&&html.includes('id="share"'))
 assert(js.includes("camera 'none'")&&js.includes("camera 'self'"))

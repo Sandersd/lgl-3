@@ -4,7 +4,7 @@ The live studio is at https://looksgoodlabs.com/. GitHub Pages serves the root o
 
 ## Working on the studio
 
-Edit site/ on main. Everything the browser needs lives there, including the six self-contained experiments, licensed fonts, Three.js and the local face-tracking model. The site requires no server runtime. Run the following from the repository root.
+Edit site/ on main. Everything the browser needs lives there, including six featured experiments, two earlier experiments, licensed fonts, Three.js and the local face-tracking model. The site requires no server runtime. Run the following from the repository root.
 
     npm run dev
     npm test
@@ -20,6 +20,6 @@ Keep the previous production commit available for rollback. The earlier Vite stu
 
 ## Editing the experience
 
-The header shapes share one surface in site/skin.js. Grip and release tuning live in site/spring.js and rendering in site/mascot.js. Update experiments in site/main.js and site/play/, with thumbnails in site/assets/. Each opens at /#play/slug. Eastbound requests camera access only after an explicit action and offers pointer and keyboard alternatives.
+The header shapes share one surface in site/skin.js. Grip and release tuning live in site/spring.js and rendering in site/mascot.js. Update experiments in site/main.js and site/play/, with thumbnails in site/assets/. Each opens at /#play/slug. Copy Derby and Pet the Dark II now occupy the fourth and sixth spots. Existing /#play/eastbound and /#play/spice-drift links still open directly. Eastbound requests camera access only after an explicit action and offers pointer and keyboard alternatives.
 
 The portfolio illustrations are original studies. Keep the credits in site/index.html and project descriptions in site/main.js in sync. The project brief creates an email draft locally. Edit the links marked data-email and the matching mailto links to change the recipient. No visitor project data is stored on a server.
