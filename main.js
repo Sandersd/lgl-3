@@ -6,9 +6,14 @@ const toys=[
  ['silver-service','Silver Service','Pour liquid chrome.'],
  ['jelly-lab','Jelly Lab','Pull an eye. Let it snap back.'],
  ['tensile','Tensile','Play a chain like a harp.'],
- ['eastbound','Eastbound','Look through a portal to New York.'],
+ ['copy-derby','Copy Derby','Print a horse. Race the misprints.'],
  ['grainfield','Grainfield','Rake a field of glowing sand.'],
- ['spice-drift','Spice Drift','Sculpt dunes and summon wind.']
+ ['pet-the-dark','Pet the Dark II','Stroke the velvet. Poke an eye.']
+]
+// Keep old bookmarks and shared links out of the gallery rotation.
+const playable=[...toys,
+ ['eastbound','Eastbound'],
+ ['spice-drift','Spice Drift']
 ]
 const cases={
  bullpen:['Bullpen.fi','Bullpen traders need to read price history while the market keeps moving. Looks Good Labs built custom charts for the trading interface and connected them to live market data.','Studio artwork inspired by the charts. Move across the image to shift the layers.','https://bullpen.fi/'],
@@ -86,7 +91,7 @@ function close(restore=true){
 function player(n){
   clearShare()
   current=n
-  const [slug,name]=toys[n]
+  const [slug,name]=playable[n]
   $('#playing').textContent=name
   show(stage)
   const frame=document.createElement('iframe')
@@ -98,7 +103,7 @@ function player(n){
     frame.classList.add('live')
     const doc=frame.contentDocument
     doc?.addEventListener('keydown',e=>{
-      if(e.key==='Escape'&&!doc.fullscreenElement&&!doc.webkitFullscreenElement&&!doc.querySelector('.projection,.cinema,#full[aria-pressed="true"],#screen[aria-pressed="true"],.lab-open,.immersive,.panel:not([hidden]),#panel:not([hidden]),dialog[open]')){e.preventDefault();dismiss()}
+      if(e.key==='Escape'&&!doc.fullscreenElement&&!doc.webkitFullscreenElement&&!doc.querySelector('body.bare,#track:not([hidden]),.projection,.cinema,#full[aria-pressed="true"],#screen[aria-pressed="true"],.lab-open,.immersive,.panel:not([hidden]),#panel:not([hidden]),dialog[open]')){e.preventDefault();dismiss()}
     },true)
     frame.focus({preventScroll:true})
   })
@@ -126,7 +131,7 @@ function route(){
   }
   if(hash.startsWith('#work/')&&Object.hasOwn(cases,hash.slice(6)))return client(hash.slice(6))
   if(hash.startsWith('#play/')){
-    const n=toys.findIndex(([slug])=>slug===hash.slice(6))
+    const n=playable.findIndex(([slug])=>slug===hash.slice(6))
     if(n>=0)return player(n)
   }
   close()
@@ -166,13 +171,13 @@ for(const dialog of $$('dialog')){
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()
   })
 }
-$('#like').onclick=()=>openRoute('#project',null,toys[current][1])
+$('#like').onclick=()=>openRoute('#project',null,playable[current][1])
 $('#reference button').onclick=()=>{
   $('#reference').hidden=true
   history.replaceState({...history.state,ref:''},'',location.hash)
   $('#idea').focus()
 }
-$('#next').onclick=()=>openRoute('#play/'+toys[(current+1)%toys.length][0])
+$('#next').onclick=()=>openRoute('#play/'+(toys[current+1]??toys[0])[0])
 $('#surprise').onclick=e=>{
   const choices=toys.filter((_,i)=>i!==current)
   openRoute('#play/'+choices[Math.floor(Math.random()*choices.length)][0],e.currentTarget)
@@ -183,7 +188,7 @@ function clearShare(){
   clearTimeout(dismissShare);notice.replaceChildren();notice.hidden=true
 }
 share.onclick=async()=>{
-  const url=location.href, title=toys[current][1]+' | Looks Good Labs'
+  const url=location.href, title=playable[current][1]+' | Looks Good Labs'
   if(navigator.share&&matchMedia('(pointer: coarse)').matches){
     try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}
   }
