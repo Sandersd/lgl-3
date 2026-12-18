@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100e0e">
+  <title>Grainfield · Kinetic sand</title>
+  <meta name="description" content="Pour glowing grains, rake ripples and stir up a vortex on a sand table or layer and shake a glass jar.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="table.css">
+  <script type="importmap">{"imports":{"three/webgpu":"./engine/three.webgpu.min.js","three/tsl":"./engine/three.tsl.min.js"}}</script>
+  <link rel="modulepreload" href="./engine/three.core.min.js">
+  <link rel="modulepreload" href="./engine/three.webgpu.min.js">
+  <link rel="modulepreload" href="./engine/three.tsl.min.js">
+</head>
+<body>
+<main>
+  <canvas id="stage" aria-label="Interactive sand table. Drag to use a tool. Shift and drag to orbit. Use the wheel to zoom."></canvas>
+  <div id="load" role="status"><img src="mark.svg" width="52" height="52" alt=""><div>Preparing the sand</div></div>
+  <header>
+    <h1><img src="mark.svg" width="36" height="36" alt="">Grainfield</h1>
+    <div id="vessels" role="group" aria-label="Vessel">
+      <button id="tray" aria-pressed="true" title="Sand tray (T)"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="10" ry="4.6"/><path d="M2 11v2.6c0 2.5 4.5 4.7 10 4.7s10-2.2 10-4.7V11M6.5 11.3q5.2-4.1 11 0"/></svg>Tray</button>
+      <button id="jar" aria-pressed="false" title="Glass jar (J)"><svg viewBox="0 0 24 24"><rect x="6" y="2.6" width="12" height="3.5" rx="1"/><path d="M7.5 6.3v1.6q-3 1.3-3 4v6.9a2.6 2.6 0 0 0 2.6 2.6h9.8a2.6 2.6 0 0 0 2.6-2.6v-6.9q0-2.7-3-4V6.3M4.8 14q3.1-2.2 7 0t7.6-.2"/></svg>Jar</button>
+    </div>
+    <div class="settings">
+      <button id="haptics" hidden title="Haptics" aria-label="Haptics" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><rect x="7.5" y="5" width="9" height="14" rx="2"/><path d="M4.7 8.3q-1.5 3.7 0 7.4m14.6-7.4q1.5 3.7 0 7.4M1.9 6Q-.3 12 1.9 18M22 6q2.2 6 0 12"/></svg>
+      </button>
+      <button id="audio" type="button" title="Sound on (M)" aria-label="Enable sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16.5 9.5 5 5m-5 0 5-5"/><path class="on" d="M15.8 8.5q3 3.5 0 7m3-10q5.7 6.5 0 13"/></svg>
+      </button>
+      <button id="pause" type="button" title="Pause (Space)" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path class="off" stroke-width="2.6" d="M8.4 6v12m7.2-12v12"/><path class="on" d="M7 5 19 12 7 19Z" fill="currentColor"/></svg>
+      </button>
+      <button id="fullscreen" type="button" title="Fullscreen (F)" aria-label="Fullscreen">
+        <svg viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg>
+      </button>
+    </div>
+  </header>
+  <footer>
+    <div id="colors">
+      <div id="minerals" role="group" aria-label="Sand colors">
+        <button id="paletteButton" title="All colors" aria-label="All colors" aria-expanded="false" aria-controls="palette">
+          <span class="wheel"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></span>
+        </button>
+      </div>
+      <section id="palette" class="panel" aria-label="Mineral palette" hidden>
+        <div id="swatches" role="group" aria-label="Minerals"></div>
+        <button id="prism"><span class="rainbow"></span>Prism</button>
+        <label id="picker"><input type="color" id="custom" aria-label="Custom color" value="#8adfff">Custom</label>
+      </section>
+    </div>
+    <div id="dock">
+      <div id="jarStatus" hidden><meter min="0" max="100" value="0" id="level" aria-label="Jar fill"></meter><span id="percentage"></span><button id="motion" aria-pressed="false" hidden>Motion</button></div>
+      <div id="tip" aria-live="polite"></div>
+      <div id="tools" role="group" aria-label="Tools">
+        <button data-tool="pour" title="Pour (1)" aria-pressed="true">
+          <svg viewBox="0 0 28 28"><path d="M3 10 11 2l8 8-8 8-8-8ZM7 14l8-8m4 4 4 4" /><g fill="currentColor" stroke="none"><circle cx="23.4" cy="14.5" r="1.2"/><circle cx="20.1" cy="17" r="1.2"/><circle cx="24.2" cy="19" r="1"/><circle cx="18.6" cy="21.3" r=".95"/><circle cx="22.8" cy="23.3" r="1.3"/><circle cx="15" cy="24.3" r="1"/></g></svg>
+          Pour
+        </button>
+        <button data-tool="rake" title="Rake (2)" aria-pressed="false">
+          <svg viewBox="0 0 28 28"><path d="M14 14 24.5 3.5M7.2 7.2l13.6 13.6m-13-13-5.1 5.1m8.2-2-5.1 5.1m8.2-2-5.1 5.1m8.2-2L12 22.2m8.2-2-5.1 5.1"/></svg>
+          Rake
+        </button>
+        <button data-tool="vortex" title="Vortex (3)" aria-pressed="false">
+          <svg viewBox="0 0 28 28"><path d="M25 12.2C23.5 3.3 9.5 1.3 5.2 10c-4.7 9.6 7.9 17.6 14.3 10.8 5.5-5.9-1.8-14.5-7.7-10.4-4.7 3.3.2 9.9 4 6.3 1.6-1.5.5-3.6-1.1-3.2M3 16.6c1.7 7.4 11 10.6 17.4 6.8"/></svg>
+          Vortex
+        </button>
+        <button data-tool="burst" title="Burst (4)" aria-pressed="false">
+          <svg viewBox="0 0 28 28"><path d="M14 2v7m0 10v7M2 14h7m10 0h7M5.6 5.6l5 5m6.8 6.8 5 5m0-16.8-5 5m-6.8 6.8-5 5M5.5 10.4 7 11m14 6 1.5.6M11 7l-.6-1.5m7.2 17L17 21m.6-15.5L17 7m-6 14-.6 1.5m12.1-12.1L21 11M7 17l-1.5.6"/></svg>
+          Burst
+        </button>
+        <button id="more" aria-label="More tools" aria-expanded="false" aria-controls="extras" title="More tools">
+          <svg viewBox="0 0 28 28"><rect x="3.5" y="3.5" width="8" height="8" rx="2.5"/><rect x="16.5" y="3.5" width="8" height="8" rx="2.5"/><rect x="3.5" y="16.5" width="8" height="8" rx="2.5"/><path d="M20.5 16.5v8m-4-4h8"/></svg>More
+        </button>
+        <span class="line"></span>
+        <button data-tool="orbit" title="Orbit (5)" aria-pressed="false">
+          <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="8.5"/><path d="M18.8 7.1c3.8-1 6.5-.8 7.2.7 1.1 2.3-3.3 7-9.9 10.2s-12.9 4.1-14 1.8c-.7-1.4.6-3.9 3.4-6.2"/><circle cx="20.8" cy="15.2" r="1.65" fill="currentColor"/></svg>
+          Orbit
+        </button>
+      </div>
+      <div id="extras" role="group" aria-label="More tray tools" class="panel" hidden>
+        <button data-tool="magnet" title="Magnet (6)"><svg viewBox="0 0 28 28"><path d="m12 3 4 4-7 7a3.54 3.54 0 0 0 5 5l7-7 4 4-7 7A9.2 9.2 0 0 1 5 10ZM8 7l4 4m5 5 4 4"/></svg>Magnet</button>
+        <button data-tool="wind" title="Wind (7)"><svg viewBox="0 0 28 28"><path d="M3 10h10a3.5 3.5 0 1 0-3.5-3.5M2 14h20a3.4 3.4 0 1 0-3.4-3.4M5 18h11a3.5 3.5 0 1 1-3.5 3.5"/></svg>Wind</button>
+        <button data-tool="smooth" title="Smooth (8)"><svg viewBox="0 0 28 28"><rect x="3" y="4" width="18" height="8" rx="3"/><path d="M21 8h2.5q1.5 0 1.5 2v4q0 2-2 2h-8q-2 0-2 2v2"/><rect x="11" y="19" width="4" height="7" rx="1.5"/></svg>Smooth</button>
+        <button data-tool="bloom" title="Bloom (9)"><svg viewBox="0 0 28 28"><g><ellipse cx="14" cy="14" rx="4.5" ry="11.5"/><ellipse cx="14" cy="14" rx="11.5" ry="4.5"/><ellipse cx="14" cy="14" rx="4.5" ry="11.5" transform="rotate(45 14 14)"/><ellipse cx="14" cy="14" rx="4.5" ry="11.5" transform="rotate(-45 14 14)"/></g></svg>Bloom</button>
+      </div>
+      <div id="jarTools" role="group" aria-label="Jar tools" hidden>
+        <button data-tool="pour" title="Pour (1)" aria-pressed="true">Pour</button>
+        <button data-tool="tilt" title="Tilt (2)"><svg viewBox="0 0 28 28"><g transform="rotate(32 14 14)"><rect x="8" y="3" width="12" height="22" rx="3"/><path d="M9 7h10M8 18l12-7"/></g><path d="M3.5 6.5Q6 3.5 10 3M18 25q4-.5 6.5-3.5"/></svg>Tilt</button>
+        <button data-tool="drain" title="Drain (3)"><svg viewBox="0 0 28 28"><path d="M3 5h22l-8.6 10.5v4h-4.8v-4L3 5Zm5 5h12M14 23.3v.8m4.6-2v.4m-9 .4v.8"/></svg>Drain</button>
+        <span class="line"></span>
+        <button data-do="shake" title="Shake (4)"><svg viewBox="0 0 28 28"><rect x="9" y="6" width="10" height="16" rx="2"/><path d="M9 10h10M6 9q-2 5 0 10m16 0q2-5 0-10M3.5 5.5q-4.5 8.5 0 17m21 0q4.5-8.5 0-17"/></svg>Shake</button>
+        <button data-do="flip" title="Flip (5)"><svg viewBox="0 0 28 28"><path d="M5 14a9 9 0 0 1 15.6-6.2L23 10m0-6v6h-6M23 14a9 9 0 0 1-15.6 6.2L5 18m0 6v-6h6"/></svg>Flip</button>
+      </div>
+    </div>
+    <div id="actions">
+      <button id="clear" title="Empty the tray (C)"><svg viewBox="0 0 24 24"><path d="m3 14 10.5-10.5a1.5 1.5 0 0 1 2 0l5 5a1.5 1.5 0 0 1 0 2L11 20H7l-4-4a1.5 1.5 0 0 1 0-2ZM8 9l7 7m-4 4h10"/></svg>Clear</button>
+      <button id="reset" title="Restore original scene (R)"><svg viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.3 8.3 0 1 1 .8 6"/></svg>Reset</button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

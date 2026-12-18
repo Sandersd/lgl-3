@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Silver Service · LooksGoodLabs</title>
+  <meta name="theme-color" content="#ec2260">
+  <meta name="description" content="A liquid chrome experiment by LooksGoodLabs. Pour a ribbon of silver, pull droplets free and flick them across the table.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='10' fill='%23be113a'/%3E%3Cpath d='M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1' fill='%23fff9e8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <canvas id="stage" tabindex="0" aria-label="Silver Service. Drag the pitcher. Pull the silver to stretch or snap it. Flick a bead. Tap the table for a drop or hold to attract the others. Arrow keys move the pitcher. Space toggles pouring."></canvas>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16.5 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m2.8-9q6.5 6 0 12"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></symbol>
+    <symbol id="small" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="pour" viewBox="0 0 24 24"><path d="M12 2S5 10.8 5 14.2a7 7 0 0014 0C19 10.8 12 2 12 2ZM8.7 14.3c0 1.5 1 2.8 2.5 3.1"/></symbol>
+    <symbol id="splash" viewBox="0 0 24 24"><path d="m12 3 1.8 5.5 5.7-3-3.2 5.3 5.6 1.7-5.6 1.4 3.2 5.2-5.7-2.8-1.8 5.2-1.9-5.2-5.4 2.8 3.1-5.2-5.7-1.4 5.7-1.7-3.1-5.3 5.4 3Z"/></symbol>
+    <symbol id="gather" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6" fill="currentColor"/><path d="M20 5A9.6 9.6 0 0119 19M4 19A9.6 9.6 0 015 5M15 3a9 9 0 00-6 0m6 18a9 9 0 01-6 0"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1.9 8M3.5 4.5V10H9"/></symbol>
+    <symbol id="shine" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"/></symbol>
+  </svg>
+  <header>
+    <h1>Silver Service<span><svg><use href="#shine"/></svg><svg><use href="#shine"/></svg></span></h1>
+    <nav aria-label="Display and audio">
+      <button id="palette" aria-label="Change table colors" title="Change table colors (C)"><span class="sample"></span></button>
+      <button id="audio" aria-label="Sound" title="Sound (M)" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+      <button id="screen" aria-label="Fullscreen" title="Fullscreen (F)" aria-pressed="false"><svg><use href="#full"/></svg></button>
+    </nav>
+  </header>
+  <footer>
+    <div id="guide">Drag the pitcher or pull the silver</div>
+    <nav aria-label="Liquid controls" id="dock">
+      <button id="flow" aria-pressed="true" title="Toggle pour (Space)"><svg><use href="#pour"/></svg>Pour</button>
+      <button id="burst" title="Scatter the metal (B)"><svg><use href="#splash"/></svg>Burst</button>
+      <button id="collect" title="Draw the drops together (G)"><svg><use href="#gather"/></svg>Gather</button>
+      <hr>
+      <button id="resetBtn" aria-label="Reset" title="Reset (R)"><svg><use href="#reset"/></svg></button>
+    </nav>
+  </footer>
+  <div id="status" role="status"></div>
+  <div id="error" hidden>Silver Service needs WebGL 2. Enable hardware acceleration or try a different browser.</div>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

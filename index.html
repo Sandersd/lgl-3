@@ -1,309 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/assets/favicon.1cf3e2d3.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LooksGoodLabs</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r125/three.min.js"></script>
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script> 
-    <script type="module" crossorigin src="/assets/index.8c7fe588.js"></script>
-    <link rel="stylesheet" href="/assets/index.0e7d2f23.css">
-  </head>
-  <body>
-    <script type="x-shader/x-vertex" id="vertexshader">
-
-      attribute float size;
-      attribute vec3 customColor;
-      varying vec3 vColor;
-    
-      void main() {
-    
-        vColor = customColor;
-        vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
-        gl_PointSize = size * ( 300.0 / -mvPosition.z );
-        gl_Position = projectionMatrix * mvPosition;
-    
-      }
-    
-    </script>
-    <script type="x-shader/x-fragment" id="fragmentshader">
-    
-     uniform vec3 color;
-     uniform sampler2D pointTexture;
-    
-     varying vec3 vColor;
-    
-     void main() {
-    
-       gl_FragColor = vec4( color * vColor, 1.0 );
-       gl_FragColor = gl_FragColor * texture2D( pointTexture, gl_PointCoord );
-    
-     }
-    </script>
-
-    <div id="progress-bar-container">
-      <div id="progress-bar"></div>
-    </div>
-
-    <div class="main-content" style="opacity: 0;">
-      <div id="magic"></div>
-      <!-- <div class="playground">
-        <div class="bottomPosition">
-          <h1 class="special">LooksGoodLabs
-            <br>
-            <span class="minText">
-              Crafting the Future of the Web with Style and Innovation
-            </span>
-          </h1>
-
-        </div>
-      </div> -->
-
-      <!-- <div class="logo">
-        <div class="L">
-          <div class="L-1 letter-piece"></div>
-          <div class="L-2 letter-piece"></div>
-        </div>
-        
-        <div class="G">
-          <div class="G-1 letter-piece"></div>
-          <div class="G-2 letter-piece"></div>
-          <div class="G-3 letter-piece"></div>
-          <div class="G-4 letter-piece"></div>
-          <div class="G-5 letter-piece"></div>
-        </div>
-        <div class="L2">
-          <div class="L-3 letter-piece"></div>
-          <div class="L-4 letter-piece"></div>
-        </div>
-      </div> -->
-
-      <!-- 
-
-        What we do,
-        What we've done,
-        What's next?
-
-      -->
-
-      <!-- What we do -->
-      <section class="visual-intro" aria-labelledby="visual-intro-title">
-      <div class="eye-container">
-        <svg class="eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
-          <defs>
-            <clipPath id="clip-path">
-              <path d="M572.5,395.49a6,6,0,0,1,0,8.21c-16.61,17.68-86.57,86.42-170.35,86.42S248.41,421.38,231.8,403.7a6,6,0,0,1,0-8.21c16.61-17.68,86.57-86.42,170.35-86.42S555.89,377.81,572.5,395.49Z" />
-            </clipPath>
-          </defs>
-        
-          <path class="sclera" d="M572.5,395.63a6,6,0,0,1,0,8.21c-16.61,17.68-86.57,86.42-170.35,86.42S248.41,421.52,231.8,403.84a6,6,0,0,1,0-8.21c16.61-17.68,86.57-86.42,170.35-86.42S555.89,378,572.5,395.63Z" />
-        
-          <g class="eye__mask">
-            <g class="eye__inner">
-              <circle class="iris" cx="402.15" cy="399.59" r="72.38" />
-              <circle class="pupil" cx="402.15" cy="399.59" r="31.95" />
-              <circle class="glare" cx="419.29" cy="386.59" r="4.21" />
-            </g>
-          </g>
-        
-          <path class="eye__lid" d="M574,399.31s-77,90.95-172,90.95-172-90.95-172-90.95S307,308,402,308,574,399.31,574,399.31Z" />
-        
-          <path class="eye__outline" d="M572.5,395.63a6,6,0,0,1,0,8.21c-16.61,17.68-86.57,86.42-170.35,86.42S248.41,421.52,231.8,403.84a6,6,0,0,1,0-8.21c16.61-17.68,86.57-86.42,170.35-86.42S555.89,378,572.5,395.63Z" />
-        
-          <path class="lashes lashes--top" d="M402.15,265.78a3,3,0,0,1-3-3v-49a3,3,0,0,1,6,0v49A3,3,0,0,1,402.15,265.78Zm85,14.51L505.94,235a3,3,0,1,0-5.54-2.29L481.64,278a3,3,0,0,0,1.62,3.92,2.88,2.88,0,0,0,1.15.23A3,3,0,0,0,487.18,280.29Zm69.08,47.57,34.68-34.68a3,3,0,0,0-4.24-4.24L552,323.62a3,3,0,0,0,2.12,5.12A3,3,0,0,0,556.26,327.86ZM321,281.91a3,3,0,0,0,1.62-3.92l-18.77-45.3a3,3,0,1,0-5.54,2.29l18.77,45.31a3,3,0,0,0,2.77,1.85A3,3,0,0,0,321,281.91Zm-68.77,45.95a3,3,0,0,0,0-4.24L217.6,288.94a3,3,0,0,0-4.24,4.24L248,327.86a3,3,0,0,0,4.24,0Z" />
-        
-          <path class="lashes lashes--bottom" d="M402.15,586.74a3,3,0,0,1-3-3v-49a3,3,0,0,1,6,0v49A3,3,0,0,1,402.15,586.74Zm-98.26-22,18.77-45.3a3,3,0,0,0-5.54-2.3l-18.77,45.3a3,3,0,0,0,1.62,3.92,3,3,0,0,0,1.15.23A3,3,0,0,0,303.89,564.79ZM217.6,508.54l34.67-34.68a3,3,0,0,0-4.24-4.24L213.36,504.3a3,3,0,0,0,2.12,5.12A3,3,0,0,0,217.6,508.54Zm286.72,57.87a3,3,0,0,0,1.62-3.92l-18.76-45.3a3,3,0,1,0-5.54,2.3l18.76,45.3a3,3,0,0,0,2.77,1.85A2.88,2.88,0,0,0,504.32,566.41Zm86.62-57.87a3,3,0,0,0,0-4.24l-34.68-34.68a3,3,0,0,0-4.24,4.24l34.68,34.68a3,3,0,0,0,4.24,0Z" />
-        </svg>
-      </div>
-      <div class="emoji-container">
-        <ul id="emoji">
-          <li class="layer" data-depth="0.2">
-            <div class="face"></div>
-          </li>
-          <li class="layer" data-depth="0.3">
-            <div class="shine"></div>
-          </li>
-          <li class="layer" data-depth="0.8">
-            <div class="eye-e left"></div>
-          </li>
-          <li class="layer" data-depth="0.8">
-            <div class="eye-e right"></div>
-          </li>
-          <li class="layer" data-depth="0.8">
-            <div class="mouth"></div>
-          </li>
-        </ul>
-      </div>
-      <div class="visual-intro-copy">
-        <div class="section-label"><span>01</span><span>What we do</span></div>
-        <h1 class="display-title" id="visual-intro-title">Let’s take your site from <span class="muted-word">invisible</span> to <span class="gradient-text">unforgettable.</span></h1>
-        <p class="lead-copy">We design clean, interactive 3D landing pages that help tech startups earn trust, spark curiosity, and turn attention into action.</p>
-      </div>
-      </section>
-      <main class="site-body">
-        <section class="intro-section content-shell">
-          <div class="capability-grid">
-            <article class="capability-card">
-              <span class="card-index">01</span>
-              <h2>Interactivity<br><em>with purpose</em></h2>
-              <p>Motion should make a product easier to understand. We use it to explain complex ideas, guide attention, and make every interaction feel intentional.</p>
-            </article>
-            <article class="capability-card">
-              <span class="card-index">02</span>
-              <h2>Reactive<br><em>3D elements</em></h2>
-              <p>Models, shaders, and scroll effects that demonstrate depth and give the brand a pulse—without dragging performance down.</p>
-            </article>
-            <article class="capability-card">
-              <span class="card-index">03</span>
-              <h2>Animations<br><em>that breathe</em></h2>
-              <p>Small gestures and smooth transitions add emotion and rhythm while keeping the message in charge.</p>
-            </article>
-          </div>
-
-          <div class="reel-frame">
-            <div class="reel-meta"><span>Selected motion</span><span>Play reel ↘</span></div>
-            <video class="video-reel" src="/assets/0001-1189.e6ff4238.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
-          </div>
-        </section>
-
-        <section class="studio-section">
-          <div class="content-shell">
-            <div class="section-label"><span>02</span><span>Inside the lab</span></div>
-            <div class="studio-grid">
-              <h2 class="display-title">Where art <span class="gradient-text">fuels innovation.</span></h2>
-              <div class="studio-copy">
-                <p>We’re a lean team of designers, developers, and strategists shaped by Web2 and Web3. We work across 3D, motion, and storytelling to make ambitious products feel as powerful as they are.</p>
-                <p>No bloated process. No decoration for decoration’s sake. Just sharp ideas, thoughtful execution, and a site people remember.</p>
-              </div>
-            </div>
-
-            <div class="manifesto-line">
-              <span>Your product is</span>
-              <strong>innovative.</strong>
-              <span>Your website should be too.</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="work-section content-shell">
-          <div class="section-label"><span>03</span><span>Selected work</span></div>
-          <div class="section-heading-row">
-            <h2 class="display-title">Experiments that <span class="gradient-text">shipped.</span></h2>
-            <p>Drag to explore a selection of interactive product and brand work.</p>
-          </div>
-          <div class="work-container" aria-label="Draggable portfolio carousel">
-            <div class="card highlight-box work-card"><img class="card-img-top" src="/assets/josh-1.a5de9e85.gif" alt="Josh.ai interface project" loading="lazy"></div>
-            <div class="card highlight-box work-card"><img class="card-img-top" src="/assets/gala-1.2ec8e2e3.gif" alt="Gala interactive project" loading="lazy"></div>
-            <div class="card highlight-box work-card"><img class="card-img-top" src="/assets/josh-2.4ed94aa1.gif" alt="Josh.ai digital experience" loading="lazy"></div>
-            <div class="card highlight-box work-card"><img class="card-img-top" src="/assets/gala-2.facc26f7.gif" alt="Gala digital experience" loading="lazy"></div>
-            <div class="card highlight-box work-card"><img class="card-img-top" src="/assets/josh-3.1af4b9f8.gif" alt="Josh.ai product website" loading="lazy"></div>
-            <div class="card highlight-box work-card"><img class="card-img-top" src="/assets/gala-3.fc89a5ad.gif" alt="Gala product website" loading="lazy"></div>
-          </div>
-        </section>
-
-        <section class="process-section">
-          <div class="content-shell">
-            <div class="section-label"><span>04</span><span>How we work</span></div>
-            <div class="section-heading-row">
-              <h2 class="display-title">One flat rate.<br><span class="gradient-text">Your web team, on tap.</span></h2>
-              <p>Unlimited design and development, organized around a simple three-step flow.</p>
-            </div>
-            <ol class="process-list">
-              <li><span>01</span><h3>Start the flow.</h3><p>A quick call to align on the product, audience, and what success looks like.</p></li>
-              <li><span>02</span><h3>Ideas in.</h3><p>Share references, rough thoughts, and priorities. We turn them into a focused direction.</p></li>
-              <li><span>03</span><h3>Full site out.</h3><p>Design, development, polish, and launch—handled by one small senior team.</p></li>
-            </ol>
-          </div>
-        </section>
-
-        <section class="era-section content-shell">
-          <div class="section-label"><span>05</span><span>What’s next</span></div>
-          <h2 class="display-title">Lead the<br><span class="gradient-text">experience era.</span></h2>
-          <p class="lead-copy">The web is moving from passive screens to immersive worlds. We help product teams lead that shift with experiences people understand—and remember.</p>
-        </section>
-      </main>
-
-      <!-- Testimonials Section -->
-      <!-- <div class="testimonials-container" style="background-color: #FF3357; position: absolute; margin-top: 75px; overflow: hidden; height: 45px; display: flex; align-items: center; width: 100%;">
-        <div class="testimonials-set">
-          <div class="testimonials">
-            <div class="testimonial"><span>3 Sponsor Prizes at Integrate Hackathon</span></div>
-            <div class="testimonial"><span>“LGL completely changed our brand's web presence. Now customers see a premium display of our products and can trust that what we deliver is quality.” - Connor, Josh.ai</span></div>
-            <div class="testimonial"><span>“Best use of Estimotes” Award at BattleHack London</span></div>
-            <div class="testimonial"><span>“Our #1 conversion metric for NFT Mints boils down to the website. People are much less likely to invest in your project if they've seen the same copy&pasted, scammy looking site, they might not even connect their wallet. Especially during the bull market, standing out from the crowd is crucial. All of the sites LooksGoodLabs have built for us have blown us out of the water and have all sold out! I would highly recommend their development subscription to any project looking for a knockout site!” - Mike, Gala</span></div>
-            <div class="testimonial"><span>Winner of Fishackathon</span></div>
-            <div class="testimonial"><span>“DUUUUUUUUUDDDDDEEEEEE!!! That's 🔥 fire!!! I'm not even kidding about that!!! It's humble not flashy and SCREAMS no gimmicks!!! It describes who I am and what I stand for!!!“ - Mary, RD</span></div>
-            <div class="testimonial"><span>Most Innovative NFT Project of the Year AIBC</span></div>
-            <div class="testimonial"><span>Best Consumer-Facing Website: Silver, CE Pro Quest for Quality Awards</span></div>
-          </div>
-        </div>
-        <div class="testimonials-set">
-          <div class="testimonials">
-            <div class="testimonial"><span>3 Sponsor Prizes at Integrate Hackathon</span></div>
-            <div class="testimonial"><span>“LGL completely changed our brand's web presence. Now customers see a premium display of our products and can trust that what we deliver is quality.” - Connor, Josh.ai</span></div>
-            <div class="testimonial"><span>“Best use of Estimotes” Award at BattleHack London</span></div>
-            <div class="testimonial"><span>“Our #1 conversion metric for NFT Mints boils down to the website. People are much less likely to invest in your project if they've seen the same copy&pasted, scammy looking site, they might not even connect their wallet. Especially during the bull market, standing out from the crowd is crucial. All of the sites LooksGoodLabs have built for us have blown us out of the water and have all sold out! I would highly recommend their development subscription to any project looking for a knockout site!” - Mike, Gala</span></div>
-            <div class="testimonial"><span>Winner of Fishackathon</span></div>
-            <div class="testimonial"><span>“DUUUUUUUUUDDDDDEEEEEE!!! That's 🔥 fire!!! I'm not even kidding about that!!! It's humble not flashy and SCREAMS no gimmicks!!! It describes who I am and what I stand for!!!“ - Mary, RD</span></div>
-            <div class="testimonial"><span>Most Innovative NFT Project of the Year AIBC</span></div>
-            <div class="testimonial"><span>Best Consumer-Facing Website: Silver, CE Pro Quest for Quality Awards</span></div>
-          </div>
-        </div>
-      </div> -->
-      
-      <div class="waves"></div>
-      <section class="last-section" id="app">
-        <div class="container footer-content">
-          <div class="footer-heading">
-            <span class="footer-kicker">Ready when you are</span>
-            <h2>Let’s build what’s <span class="gradient-text">next.</span></h2>
-          </div>
-          <ul>
-            <li class="magnet">
-              <a href="https://calendly.com/l-g-l/15-min-chat" target="_blank" rel="noopener noreferrer"><button type="button">Hire us</button></a>
-            </li>
-          </ul>
-          <div class="footer-bottom">
-            <p class="footer-note">© 2026 Looks Good Labs</p>
-            <div class="footer-socials">
-              <a href="https://calendly.com/l-g-l/15-min-chat" target="_blank" rel="noopener noreferrer">Book a call</a>
-              <a href="https://www.instagram.com/looksgoodlabs/" target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href="https://x.com/looksgoodlabs" target="_blank" rel="noopener noreferrer">X</a>
-              <a href="https://www.linkedin.com/company/looks-good-labs/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div id="preloader" class="loader">
-      <div class="logo logo-loader">
-        <div class="L">
-          <div class="L-1 letter-piece"></div>
-          <div class="L-2 letter-piece"></div>
-        </div>
-        
-        <div class="G">
-          <div class="G-1 letter-piece"></div>
-          <div class="G-2 letter-piece"></div>
-          <div class="G-3 letter-piece"></div>
-          <div class="G-4 letter-piece"></div>
-          <div class="G-5 letter-piece"></div>
-        </div>
-        <div class="L2">
-          <div class="L-3 letter-piece"></div>
-          <div class="L-4 letter-piece"></div>
-        </div>
-      </div>
-      <div id="audioControl" class="audio-icon" style="display: none;">🔇</div>
-    </div>
-
-    <script src="/MorphSVGPlugin.min.js"></script>
-    <script src="/Draggable.min.js"></script>
-    <script src="/InertiaPlugin.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.5.1/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/parallax/2.1.3/parallax.min.js"></script>
-    
-  </body>
+<head>
+<meta charset="utf-8">
+<title>Looks Good Labs | Creative Development Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#cbc0fb">
+<meta name="description" content="An independent creative development studio led by Dylan Sanders. Interactive websites, 3D product experiences and digital installations. Play with six experiments in the browser.">
+<meta property="og:title" content="Looks Good Labs">
+<meta property="og:description" content="An independent creative studio for interactive websites, 3D experiences and installations.">
+<link rel="canonical" href="https://looksgoodlabs.com/">
+<meta property="og:url" content="https://looksgoodlabs.com/">
+<meta property="og:site_name" content="Looks Good Labs">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://looksgoodlabs.com/assets/studio.jpg">
+<meta property="og:image:alt" content="Looks Good Labs and a smiling liquid chrome flower">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/petal.jpg">
+<link rel="icon" href="eyes.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="assets/700Bold.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="assets/400Regular.woff" crossorigin>
+<link rel="stylesheet" href="main.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="spark" viewBox="0 0 54 68"><path d="M27 0C30 26 34 30 54 34C34 37 30 42 27 68C24 42 20 37 0 34C20 30 24 26 27 0Z"/></symbol>
+<symbol id="burst" viewBox="0 0 44 44"><path d="M22 0v44M0 22h44M6.5 6.5l31 31m0-31-31 31" stroke-width="6" stroke="currentColor"/></symbol>
+<symbol id="cross" viewBox="0 0 20 20"><path d="M3 3 17 17M17 3 3 17" stroke="currentColor" stroke-width="2.2" fill="none"/></symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M4 2q0-2 2-1l12 8q1.6 1 0 2L6 19q-2 1-2-1Z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20" stroke-width="2" stroke="currentColor"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M2 4.5h20v15H2zm0 0 10 9 10-9" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.9"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
+<main id="top">
+<section class="hero">
+<header class="top wrap">
+<a class="brand" aria-label="Looks Good Labs home" href="#top"><img src="eyes.svg" alt="" width="76" height="50"><b>LGL</b></a>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#playground">Playground</a><a href="#studio">Studio</a></nav>
+<a class="primary project" href="mailto:hello@empireworkroom.com" data-contact>Start a project<svg><use href="#burst"/></svg></a>
+<button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<div class="cover wrap">
+<div class="intro">
+<h1><span>Looks</span> <span>Good</span> <span>Labs<sup aria-hidden="true">™</sup></span></h1>
+<p>Independent creative studio building interactive websites and 3D experiences.</p>
+</div>
+<div class="portrait">
+<div class="shadow"></div>
+<div class="backup"></div>
+<canvas id="bloom" tabindex="0" role="button" aria-label="Chrome flower. Drag to stretch or press Space to bounce."></canvas>
+<svg class="grip" viewBox="0 0 1000 1000" aria-hidden="true"><path fill="transparent" stroke="transparent" vector-effect="non-scaling-stroke"/></svg>
+<div class="touch" aria-hidden="true"><span>Pull me!</span><svg viewBox="0 0 88 57"><path d="M3 6C17 41 57 55 82 20M61 27q12-2 22-9l-3 23"/></svg></div>
+<svg class="twinkle first"><use href="#spark"/></svg>
+<svg class="twinkle second"><use href="#spark"/></svg>
+<svg class="twinkle third"><use href="#spark"/></svg>
+<div class="finishes" role="group" aria-label="Choose a shape and material">
+<button title="Chrome flower, smooth and springy" aria-label="Chrome flower, smooth and springy" aria-pressed="true"><i></i></button>
+<button title="Bubblegum heart, soft and stretchy" aria-label="Bubblegum heart, soft and stretchy" aria-pressed="false"><i></i></button>
+<button title="Lemon star, quick and bouncy" aria-label="Lemon star, quick and bouncy" aria-pressed="false"><i></i></button>
+</div>
+</div>
+</div>
+</section>
+<section id="work" class="wrap block">
+<div class="section-title"><h2>Selected work</h2><span class="index-note">Client projects</span></div>
+<div class="client-grid">
+<a class="client" href="#work/bullpen"><div class="art"><canvas data-plate="bullpen" aria-hidden="true"></canvas></div>
+<div class="caption"><div><h3>Bullpen.fi</h3><p>Live trading charts</p></div><span class="round"><svg><use href="#plus"/></svg></span></div></a>
+<a class="client" href="#work/predicate"><div class="art"><canvas data-plate="predicate" aria-hidden="true"></canvas></div>
+<div class="caption"><div><h3>Predicate</h3><p>Web interface for onchain policy</p></div><span class="round"><svg><use href="#plus"/></svg></span></div></a>
+</div>
+</section>
+<section id="playground" class="dark">
+<div class="wrap block">
+<div class="section-title"><h2>Playground<span class="accent"><svg><use href="#burst"/></svg></span></h2>
+<button class="random" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7" r="1.7"/><circle cx="17" cy="17" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="17" cy="7" r="1.7"/><circle cx="7" cy="17" r="1.7"/></svg>Surprise me</button></div>
+<div id="experiments"></div>
+<noscript>Enable JavaScript to open the interactive experiments.</noscript>
+</div>
+</section>
+<section id="studio" class="wrap block">
+<div class="about">
+<h2>The studio</h2>
+<div>
+<p class="manifesto">Looks Good Labs is the independent studio of <span>Dylan Sanders</span>, a software engineer and digital artist.</p>
+<p class="about-more">My background spans smart home interfaces at Josh.ai and the VOX universe at Gala Games. Today, I partner directly with founders and design teams, from the first playable prototype through launch.</p>
+</div>
+</div>
+<div class="services">
+<h3>What we build</h3>
+<div>
+<details><summary>Websites &amp; digital products<svg><use href="#plus"/></svg></summary><p>Launch sites, brand experiences and interfaces for products with live data. I handle creative direction, front-end engineering, performance and launch.</p></details>
+<details><summary>Interactive 3D<svg><use href="#plus"/></svg></summary><p>Put a product in someone’s hands before it ships. Explore finishes, take a mechanism apart, or move through a scene built for the browser.</p></details>
+<details><summary>Installations &amp; projection<svg><use href="#plus"/></svg></summary><p>Turn a screen or a wall into something visitors influence with movement. Prototypes pair real-time graphics with camera input, sound and projection.</p></details>
+</div>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap block">
+<div class="pitch"><h2>Let’s play.</h2><a href="mailto:hello@empireworkroom.com" class="primary project" data-contact>Start a project<svg><use href="#burst"/></svg></a></div>
+<div class="sign"><a href="#top" class="brand" aria-label="Back to top"><img src="eyes.svg" alt="" width="76" height="50"><b>LGL</b></a>
+<a class="email" data-email href="mailto:hello@empireworkroom.com">hello@empireworkroom.com</a>
+<div class="social"><a href="https://www.instagram.com/looksgoodlabs/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.linkedin.com/company/looks-good-labs/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/looksgoodlabs" target="_blank" rel="noopener noreferrer">X</a></div><a href="#top">Back to top</a></div>
+</div>
+</footer>
+<dialog id="stage" aria-labelledby="playing"><div class="player-bar">
+<button class="close" data-close><svg><use href="#cross"/></svg>Close</button><h2 id="playing"></h2><button id="share" aria-label="Share this experiment" title="Share experiment"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 15l6-6M11 6l2-2a5 5 0 0 1 7 7l-3 3m-4 4-2 2a5 5 0 0 1-7-7l3-3" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg><span>Share</span></button><button id="like" aria-label="Start a project referencing this experiment">Build <span>something </span>like this</button>
+<button id="next">Next<span> experiment</span></button></div><div class="screen" id="screen"></div><div class="share-message" role="status" hidden></div></dialog>
+<dialog id="detail" aria-labelledby="caseName"><button class="exit" data-close aria-label="Close project"><svg><use href="#cross"/></svg></button>
+<div class="case-art"><canvas aria-hidden="true"></canvas></div>
+<div class="case-copy"><span>Client work</span><h2 id="caseName"></h2><p id="caseText"></p><p id="caseNote"></p>
+<div class="case-buttons"><a class="primary" href="#project">Start a project<svg><use href="#burst"/></svg></a><a id="visit" target="_blank" rel="noopener noreferrer">Visit client</a></div></div></dialog>
+<dialog id="brief" aria-labelledby="briefHeading"><button class="exit" data-close aria-label="Close contact"><svg><use href="#cross"/></svg></button>
+<h2 id="briefHeading">Start a project</h2>
+<p>Send Dylan a brief or <a class="book" href="https://calendly.com/l-g-l/15-min-chat" target="_blank" rel="noopener noreferrer">book a call</a>.</p>
+<form id="inquiry">
+<fieldset><legend>What are you making?</legend>
+<label><input type="radio" name="kind" value="Website" checked><span>Website</span></label>
+<label><input type="radio" name="kind" value="3D experience"><span>3D experience</span></label>
+<label><input type="radio" name="kind" value="Installation"><span>Installation</span></label>
+<label><input type="radio" name="kind" value="Other"><span>Other</span></label>
+</fieldset>
+<div id="reference" hidden><span></span><button type="button" aria-label="Remove reference"><svg><use href="#cross"/></svg></button></div>
+<label for="idea">The idea</label>
+<textarea id="idea" name="idea" placeholder="What should someone see, feel or do?" maxlength="1300"></textarea>
+<label for="timing">Budget &amp; timing <small>Optional</small></label>
+<input id="timing" name="timing" placeholder="A range or launch date" maxlength="140">
+<button class="primary draft" type="submit"><svg><use href="#mail"/></svg>Open email draft</button>
+<p role="status" id="compose">Review and send in your email app.</p>
+<div class="direct"><a class="email" data-email href="mailto:hello@empireworkroom.com">hello@empireworkroom.com</a><div class="copies"><button type="button" id="copy">Copy email</button><button type="button" id="copy-brief">Copy brief</button></div></div>
+</form>
+</dialog>
+</body>
 </html>
