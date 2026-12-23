@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 .gitignore
 .vercel
+
+# Local verification outputs
+/artifacts/
+__pycache__/
+.venv/
