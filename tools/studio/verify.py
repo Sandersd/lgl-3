@@ -1,5 +1,7 @@
 """Verify one built worktree. A fast check is never a browser pass."""
 import argparse
+import os
+from uuid import uuid4
 import datetime as dt
 import hashlib
 import json
@@ -20,9 +22,11 @@ def main():
     report = {"started": dt.datetime.now(dt.timezone.utc).isoformat(), "result": "failed",
               "browser": "not run", "checks": []}
 
+    run_id = uuid4().hex
+
     def run(name, command):
         start = time.monotonic()
-        status = subprocess.run(command, cwd=ROOT, timeout=210)
+        status = subprocess.run(command, cwd=ROOT, timeout=210, env=dict(os.environ, STUDIO_RUN_ID=run_id))
         report["checks"].append({"name": name, "exit_code": status.returncode,
                                  "seconds": round(time.monotonic() - start, 2)})
         status.check_returncode()
@@ -40,6 +44,7 @@ def main():
         if report["bytes"] > 18_000_000 or report["shell_bytes"] > 90_000:
             raise RuntimeError("Review the size change against docs/DESIGN.md")
         if not args.offline:
+            report["evidence"] = "artifacts/browser/" + run_id
             report["browser"] = "failed"
             run("browser", [sys.executable, "tools/studio/browser.py"])
             report["browser"] = "passed"

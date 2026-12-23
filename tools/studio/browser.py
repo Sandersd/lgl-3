@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from uuid import uuid4
 from threading import Thread
 from urllib.parse import urlsplit
 import json
@@ -11,7 +12,7 @@ import time
 from playwright.sync_api import sync_playwright, expect
 
 BASE = Path(__file__).resolve().parents[2]
-OUT = BASE / "artifacts" / "browser"
+OUT = BASE / "artifacts" / "browser" / (os.environ.get("STUDIO_RUN_ID") or uuid4().hex)
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -80,11 +81,12 @@ def check(context, root, label):
             expect(frame.locator("canvas#stage.ready")).to_be_visible(timeout=25000)
             locate("#like").click()
             expect(locate("#screen iframe")).to_have_count(0)
+            expect(locate("#reference")).to_be_visible()
             expect(locate("#reference")).to_contain_text("Grainfield")
             expect(locate('#inquiry input[value="3D experience"]')).to_be_checked()
+            page.screenshot(path=OUT / f"{label}-inquiry.png")
             locate("#reference button").click()
             expect(locate("#reference")).to_be_hidden()
-            page.screenshot(path=OUT / f"{label}-inquiry.png")
             locate("#brief [data-close]").click()
             expect(locate("#brief")).to_be_hidden()
             expect(tile).to_be_focused()
