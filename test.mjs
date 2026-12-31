@@ -97,3 +97,27 @@ assert(!html.includes('layout=roomy'))
 console.log('Launch checks passed.')
 
 import './test-grab.mjs'
+
+import {repairDraft} from './dist/contact.js'
+import {test} from 'node:test'
+
+test('repair inquiry keeps one fixed scope and treats the description as body text',()=>{
+  const problem='Mobile checkout & cart #2? A+B 🎈\r\nbcc=somebody@example.org'
+  const result=new URL(repairDraft('hello@empireworkroom.com','  '+problem+'  '))
+  assert.equal(result.protocol,'mailto:')
+  assert.equal(result.pathname,'hello@empireworkroom.com')
+  assert.deepEqual([...result.searchParams.keys()],['subject','body'])
+  assert.match(result.searchParams.get('subject'),/\$425/)
+  const body=result.searchParams.get('body')
+  assert(body.includes(problem))
+  assert.match(body,/48 hours/)
+  assert(!body.includes('Playground reference'))
+  assert(!body.includes('Budget and timing'))
+  assert(html.includes('href="#repair"'))
+  assert(html.includes('id="problem"'))
+})
+
+test('an empty repair inquiry still gives buyers prompts in their email app',()=>{
+  const body=new URL(repairDraft('hello@empireworkroom.com','   ')).searchParams.get('body')
+  for(const prompt of ['Page','Steps','Expected','Actual']) assert(body.includes(prompt))
+})
