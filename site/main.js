@@ -1,4 +1,4 @@
-import {draft} from './contact.js'
+import {draft,repairDraft} from './contact.js?v=repair1'
 import {plate} from './client-graphics.js'
 const $=q=>document.querySelector(q)
 const $$=q=>[...document.querySelectorAll(q)]
@@ -119,14 +119,31 @@ function client(key){
   show(detail)
   cleanup?.();cleanup=plate($('.case-art canvas'),key)
 }
-const modalHash=h=>h==='#project'||h.startsWith('#play/')||h.startsWith('#work/')
+const compose=$('#compose')
+let copyVersion=0
+function resetCompose(){
+  copyVersion++
+  compose.textContent='Review and send in your email app.'
+}
+const isBrief=h=>h==='#project'||h==='#repair'
+const modalHash=h=>isBrief(h)||h.startsWith('#play/')||h.startsWith('#work/')
 function route(){
   const hash=location.hash
-  if(hash==='#project'){
+  if(isBrief(hash)){
+    const repair=hash==='#repair'
+    $('#briefHeading').textContent=repair?'Request a fix':'Start a project'
+    $('#intro').hidden=$('#project-fields').hidden=repair
+    $('#repair-fields').hidden=$('#general-link').hidden=!repair
+    resetCompose()
+    // Switching between two briefs reuses the dialog. Reset scroll and focus.
+    if(activeDialog===brief){
+      brief.scrollTop=0
+      brief.querySelector('[data-close]').focus({preventScroll:true})
+    }
     const reference=history.state?.ref||''
     $('#reference').hidden=!reference
     $('#reference span').textContent='Reference · '+reference
-    if(reference)$('#inquiry input[value="3D experience"]').checked=true
+    if(reference&&!repair&&activeDialog!==brief)$('#inquiry input[value="3D experience"]').checked=true
     return show(brief)
   }
   if(hash.startsWith('#work/')&&Object.hasOwn(cases,hash.slice(6)))return client(hash.slice(6))
@@ -159,7 +176,7 @@ for(const link of $$('a[href^="#"]')){
   link.addEventListener('click',e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
     e.preventDefault()
-    openRoute(link.hash,link)
+    openRoute(link.hash,link,activeDialog===brief?history.state?.ref:'')
   })
 }
 for(const dialog of $$('dialog')){
@@ -173,6 +190,7 @@ for(const dialog of $$('dialog')){
 }
 $('#like').onclick=()=>openRoute('#project',null,playable[current][1])
 $('#reference button').onclick=()=>{
+  resetCompose()
   $('#reference').hidden=true
   history.replaceState({...history.state,ref:''},'',location.hash)
   $('#idea').focus()
@@ -219,24 +237,28 @@ copy.onclick=async()=>{
 }
 function makeDraft(){
   const data=new FormData($('#inquiry'))
+  if(location.hash==='#repair')return repairDraft(address,data.get('problem'))
   return draft(address,data.get('kind'),data.get('idea'),data.get('timing'),history.state?.ref)
 }
-const compose=$('#compose')
 $('#copy-brief').onclick=async()=>{
+  const version=++copyVersion
   const url=new URL(makeDraft())
   const content=url.searchParams.get('subject')+'\n\n'+url.searchParams.get('body')
   try{
     await navigator.clipboard.writeText(content)
+    if(version!==copyVersion||activeDialog!==brief)return
     compose.textContent='Brief copied. Paste it into your email to Dylan.'
   }catch{
+    if(version!==copyVersion||activeDialog!==brief)return
     const box=document.createElement('textarea')
     box.value=content;box.readOnly=true;box.setAttribute('aria-label','Copy your brief')
     compose.replaceChildren(box);box.select()
   }
 }
-$('#inquiry').addEventListener('input',()=>{compose.textContent='Review and send in your email app.'})
+$('#inquiry').addEventListener('input',resetCompose)
 $('#inquiry').addEventListener('submit',e=>{
   e.preventDefault()
+  copyVersion++
   compose.textContent='No email app? Copy the address and brief below.'
   location.href=makeDraft()
 })

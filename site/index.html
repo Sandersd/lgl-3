@@ -21,9 +21,9 @@
 <link rel="icon" href="eyes.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="assets/700Bold.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="assets/400Regular.woff" crossorigin>
-<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="main.css?v=repair1">
 <link rel="stylesheet" href="mobile.css?v=free2" media="(max-width:760px)">
-<script type="module" src="main.js?v=compact3"></script>
+<script type="module" src="main.js?v=repair1"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -93,7 +93,7 @@
 <div class="services">
 <h3>What we build</h3>
 <div>
-<details><summary>Websites &amp; digital products<svg><use href="#plus"/></svg></summary><p>Launch sites, brand experiences and interfaces for products with live data. I handle creative direction, front-end engineering, performance and launch.</p></details>
+<details><summary>Websites &amp; digital products<svg><use href="#plus"/></svg></summary><p>Launch sites, brand experiences and interfaces for products with live data. I handle creative direction, front-end engineering, performance and launch.</p><p><a class="repair-link" href="#repair">Request a React or Node.js fix · US$425</a></p></details>
 <details><summary>Interactive 3D<svg><use href="#plus"/></svg></summary><p>Put a product in someone’s hands before it ships. Explore finishes, take a mechanism apart, or move through a scene built for the browser.</p></details>
 <details><summary>Installations &amp; projection<svg><use href="#plus"/></svg></summary><p>Turn a screen or a wall into something visitors influence with movement. Prototypes pair real-time graphics with camera input, sound and projection.</p></details>
 </div>
@@ -117,8 +117,10 @@
 <div class="case-buttons"><a class="primary" href="#project">Start a project<svg><use href="#burst"/></svg></a><a id="visit" target="_blank" rel="noopener noreferrer">Visit client</a></div></div></dialog>
 <dialog id="brief" aria-labelledby="briefHeading"><button class="exit" data-close aria-label="Close contact"><svg><use href="#cross"/></svg></button>
 <h2 id="briefHeading">Start a project</h2>
-<p>Send Dylan a brief or <a class="book" href="https://calendly.com/l-g-l/15-min-chat" target="_blank" rel="noopener noreferrer">book a call</a>.</p>
+<p id="intro">Send Dylan a brief or <a class="book" href="https://calendly.com/l-g-l/15-min-chat" target="_blank" rel="noopener noreferrer">book a call</a>.</p>
 <form id="inquiry">
+<div id="project-fields">
+<a class="repair-link" href="#repair">React or Node.js fix · US$425 · 48 hours <span aria-hidden="true">↗</span></a>
 <fieldset><legend>What are you making?</legend>
 <label><input type="radio" name="kind" value="Website" checked><span>Website</span></label>
 <label><input type="radio" name="kind" value="3D experience"><span>3D experience</span></label>
@@ -130,10 +132,20 @@
 <textarea id="idea" name="idea" placeholder="What should someone see, feel or do?" maxlength="1300"></textarea>
 <label for="timing">Budget &amp; timing <small>Optional</small></label>
 <input id="timing" name="timing" placeholder="A range or launch date" maxlength="140">
+</div>
+<div id="repair-fields" hidden>
+<p class="rate">US$425 fixed · 48 hours</p>
+<p>I’ll fix one agreed React or Node.js issue on a separate branch. You get a tested patch, a regression check and handoff notes. Production stays untouched.</p>
+<p>We’ll confirm scope before invoicing. The 48 hours start once we agree and I have repository access, reproduction steps and a test environment.</p>
+<label for="problem">What went wrong?</label>
+<textarea id="problem" name="problem" rows="4" maxlength="1000" aria-describedby="safe" placeholder="Page or public URL&#10;Steps to reproduce&#10;Expected result&#10;Actual result"></textarea>
+<p id="safe">Keep passwords, access tokens and customer data out of email.</p>
+</div>
 <button class="primary draft" type="submit"><svg><use href="#mail"/></svg>Open email draft</button>
 <p role="status" id="compose">Review and send in your email app.</p>
 <div class="direct"><a class="email" data-email href="mailto:hello@empireworkroom.com">hello@empireworkroom.com</a><div class="copies"><button type="button" id="copy">Copy email</button><button type="button" id="copy-brief">Copy brief</button></div></div>
 </form>
+<a class="repair-link" id="general-link" href="#project" hidden>Start a different project</a>
 </dialog>
 </body>
 </html>
